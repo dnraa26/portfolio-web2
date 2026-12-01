@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Danira Ariani Ningtyas | Frontend Web &amp; Mobile Developer</title>
+  <title>Danira Ariani Ningtyas | Mobile Apps (Kotlin/Flutter) &amp; Web/Database Developer</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script>
@@ -169,16 +169,22 @@
       transform: translateY(0);
     }
 
+    /* ===================================================================
+       3D ID CARD (ANTI-BUG / ANTI Z-FIGHTING PADA MOBILE & DESKTOP)
+       =================================================================== */
     .id-card-perspective {
-      perspective: 1100px;
+      perspective: 1200px;
+      -webkit-perspective: 1200px;
       user-select: none;
       -webkit-user-select: none;
-      touch-action: none;
+      -webkit-touch-callout: none;
     }
     .id-card-3d {
       transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
       will-change: transform;
       cursor: grab;
+      touch-action: none;
     }
     .id-card-3d:active {
       cursor: grabbing;
@@ -186,12 +192,18 @@
     .id-card-face {
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+    }
+    .id-card-front {
+      transform: rotateY(0deg) translateZ(1px);
+      -webkit-transform: rotateY(0deg) translateZ(1px);
     }
     .id-card-back {
-      transform: rotateY(180deg);
+      transform: rotateY(180deg) translateZ(1px);
+      -webkit-transform: rotateY(180deg) translateZ(1px);
     }
 
-    /* Pastikan hasil render QR code WhatsApp selalu presisi dan rapi */
     #whatsappCardQrCode img,
     #whatsappCardQrCode canvas {
       display: block;
@@ -212,14 +224,6 @@
     .tab-panel-animate {
       animation: panelFadeIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-
-    @keyframes eqBar {
-      0%, 100% { height: 25%; }
-      50% { height: 100%; }
-    }
-    .eq-bar-1 { animation: eqBar 0.7s ease-in-out infinite; }
-    .eq-bar-2 { animation: eqBar 0.55s ease-in-out 0.15s infinite; }
-    .eq-bar-3 { animation: eqBar 0.8s ease-in-out 0.3s infinite; }
 
     .tech-card {
       position: relative;
@@ -278,7 +282,7 @@
         ></div>
       </div>
       <p class="text-xs font-medium tracking-wide text-slate-400">
-        Memuat portofolio Danira...
+        Memuat portofolio Danira Ariani Ningtyas...
       </p>
     </div>
   </div>
@@ -292,7 +296,7 @@
 
       barEl.style.animation = 'none';
       var start = performance.now();
-      var duration = 1150;
+      var duration = 1100;
 
       function animateLoader(now) {
         var elapsed = now - start;
@@ -311,8 +315,8 @@
             screen.style.pointerEvents = 'none';
             setTimeout(function () {
               screen.style.display = 'none';
-            }, 450);
-          }, 180);
+            }, 420);
+          }, 160);
         }
       }
 
@@ -400,7 +404,7 @@
       <div class="space-y-5 sm:space-y-6 lg:col-span-7 min-w-0">
         <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold">
           <span class="h-2 w-2 shrink-0 rounded-full bg-emerald-400"></span>
-          <span style="color: var(--text-secondary);">Telkom University • Cum Laude (IPK 3.83/4.00) • Open for Internship</span>
+          <span style="color: var(--text-secondary);">Telkom University • Cum Laude (IPK 3.83/4.00) • Mobile (Kotlin/Flutter) &amp; Web/DB Developer</span>
         </div>
 
         <div class="space-y-1.5 sm:space-y-2">
@@ -410,12 +414,12 @@
           </h1>
 
           <div class="pt-1 text-base sm:text-xl md:text-2xl font-semibold min-h-[2rem] sm:min-h-[2.25rem]" style="color: var(--text-secondary);">
-            <span id="roleTypedText">Frontend Web &amp; Mobile Developer</span><span class="typing-caret">|</span>
+            <span id="roleTypedText">Mobile Apps Developer (Kotlin &amp; Flutter)</span><span class="typing-caret">|</span>
           </div>
         </div>
 
         <p id="heroDescription" class="max-w-xl text-xs sm:text-sm md:text-[15px] leading-relaxed" style="color: var(--text-secondary);">
-          Lulusan Cum Laude D3 Rekayasa Perangkat Lunak Aplikasi Universitas Telkom (IPK 3.83/4.00) yang kini melanjutkan studi S1 Informatika. Berpengalaman 1 tahun magang sebagai Front-End Mobile Developer (Flutter, GetX, REST API, UI Figma) serta aktif sebagai Asisten Praktikum pemrograman dan basis data. Terampil membangun antarmuka mobile dan web responsif, menguji fungsionalitas lintas perangkat, serta menyusun dokumentasi teknis terstruktur.
+          Lulusan Cum Laude D3 Rekayasa Perangkat Lunak Aplikasi Universitas Telkom (IPK 3.83/4.00) dan mahasiswa S1 Informatika dengan 1 tahun pengalaman magang industri sebagai pengembang aplikasi. Teruji membangun aplikasi mobile Android (Kotlin &amp; Flutter) dan website, mengimplementasikan tampilan UI sesuai desain Figma, mengintegrasikan REST API (JSON), mengelola serta menghubungkan database (SQL/MySQL &amp; NoSQL MongoDB), melakukan testing, bug fixing, maintenance aplikasi, hingga menyusun dokumentasi teknis dan laporan berkala tim.
         </p>
 
         <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
@@ -445,19 +449,19 @@
       </div>
 
       <!-- Kolom Kanan: Kartu Identitas Bertali Interaktif (assets/profile.png) -->
-      <div class="relative flex flex-col items-center justify-center lg:col-span-5 min-h-[400px] sm:min-h-[470px] lg:min-h-[510px] w-full">
+      <div class="relative flex flex-col items-center justify-center lg:col-span-5 min-h-[410px] sm:min-h-[480px] lg:min-h-[520px] w-full">
         <canvas id="lanyardCanvas" class="pointer-events-none absolute inset-0 h-full w-full z-10"></canvas>
 
         <div id="idCardWrapper" class="id-card-perspective relative z-20 mt-10 sm:mt-14">
           <div id="idCard3D" class="id-card-3d relative h-[350px] w-[236px] sm:h-[395px] sm:w-[264px] md:h-[425px] md:w-[286px]">
             <!-- Klip Pengait Logam -->
-            <div class="absolute -top-6 left-1/2 z-30 flex -translate-x-1/2 flex-col items-center">
+            <div class="pointer-events-none absolute -top-6 left-1/2 z-30 flex -translate-x-1/2 flex-col items-center" style="transform: translateX(-50%) translateZ(2px);">
               <div class="h-4 w-3 rounded-t-full border-2 border-zinc-400 bg-zinc-700"></div>
               <div class="h-3.5 w-9 rounded-md border border-zinc-400/60 bg-gradient-to-b from-zinc-300 to-zinc-600 shadow-md"></div>
             </div>
 
             <!-- SISI DEPAN KARTU -->
-            <div class="id-card-face absolute inset-0 flex flex-col justify-between overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-b from-[#0f172a] via-[#0b1120] to-[#060913] p-3.5 sm:p-4 text-white shadow-2xl">
+            <div id="idCardFrontFace" class="id-card-face id-card-front absolute inset-0 flex flex-col justify-between overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-b from-[#0f172a] via-[#0b1120] to-[#060913] p-3.5 sm:p-4 text-white shadow-2xl">
               <div class="flex items-center justify-between border-b border-white/10 pb-2">
                 <span class="font-mono text-[9px] sm:text-[10px] font-bold tracking-widest uppercase text-zinc-400">
                   ID // 103012680020
@@ -470,16 +474,16 @@
               <div class="relative my-1.5 sm:my-2 flex flex-1 flex-col items-center justify-between overflow-hidden rounded-xl border border-white/10 bg-gradient-to-b from-white/[0.05] to-transparent px-2.5 sm:px-3 pt-2 pb-2.5 sm:pb-3">
                 <div class="w-full text-center leading-tight">
                   <div class="font-extrabold tracking-tight text-white/95 text-sm sm:text-base md:text-lg">
-                    FRONTEND &amp; MOBILE
+                    SOFTWARE DEV
                   </div>
-                  <div class="mt-0.5 font-mono text-[9px] sm:text-[10px] md:text-[11px] font-bold tracking-[0.16em] sm:tracking-[0.2em] uppercase accent-text">
-                    WEB • FLUTTER • KOTLIN
+                  <div class="mt-0.5 font-mono text-[9px] sm:text-[10px] md:text-[11px] font-bold tracking-[0.14em] sm:tracking-[0.18em] uppercase accent-text">
+                    MOBILE • WEB • DB • API
                   </div>
                 </div>
 
                 <div class="pointer-events-none absolute right-1 sm:right-1.5 top-12 sm:top-14 bottom-2 flex items-center">
-                  <span class="font-mono text-[7px] sm:text-[8px] font-bold tracking-[0.18em] sm:tracking-[0.2em] text-zinc-400/80 uppercase" style="writing-mode: vertical-rl;">
-                    UI • REST API • QA
+                  <span class="font-mono text-[7px] sm:text-[8px] font-bold tracking-[0.16em] sm:tracking-[0.18em] text-zinc-400/80 uppercase" style="writing-mode: vertical-rl;">
+                    KOTLIN • FLUTTER • SQL • API
                   </span>
                 </div>
 
@@ -488,7 +492,8 @@
                     id="idCardPhotoImg"
                     src="assets/profile.png"
                     alt="Danira Ariani Ningtyas"
-                    class="h-full w-full object-cover object-center"
+                    class="h-full w-full object-cover object-center pointer-events-none"
+                    draggable="false"
                     onerror="handleIdCardImgError(this)"
                   />
                   <div id="idCardPhotoPlaceholder" class="hidden flex h-full w-full flex-col items-center justify-center p-2 text-center">
@@ -516,7 +521,7 @@
             </div>
 
             <!-- SISI BELAKANG KARTU (QR WHATSAPP ASLI YANG BISA DI-SCAN) -->
-            <div class="id-card-face id-card-back absolute inset-0 flex flex-col justify-between overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-b from-[#0b1120] to-[#060913] p-4 sm:p-5 text-white shadow-2xl">
+            <div id="idCardBackFace" class="id-card-face id-card-back absolute inset-0 flex flex-col justify-between overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-b from-[#0b1120] to-[#060913] p-4 sm:p-5 text-white shadow-2xl" style="visibility: hidden; pointer-events: none;">
               <div class="flex items-center justify-between border-b border-white/10 pb-2">
                 <span class="font-mono text-[9px] sm:text-[10px] font-bold tracking-widest text-zinc-400">WHATSAPP // SCAN QR</span>
                 <span class="h-2 w-2 rounded-full" style="background-color: var(--accent);"></span>
@@ -544,9 +549,19 @@
           </div>
         </div>
 
-        <p class="mt-3 px-2 text-center text-[11px] font-medium" style="color: var(--text-muted);">
-          Tarik &amp; lepaskan kartu untuk mengayun • Klik untuk membalik kartu &amp; scan QR WA
-        </p>
+        <div class="relative z-20 mt-3.5 flex flex-col items-center gap-2">
+          <button
+            type="button"
+            onclick="toggleIdCardFlip()"
+            class="theme-surface inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-bold accent-text cursor-pointer shadow-md"
+          >
+            <span>🔄</span>
+            <span id="flipCardBtnLabel">Putar Kartu (Lihat QR WA)</span>
+          </button>
+          <p class="px-2 text-center text-[11px] font-medium" style="color: var(--text-muted);">
+            Tarik &amp; lepaskan kartu untuk mengayun • Ketuk untuk membalik kartu
+          </p>
+        </div>
       </div>
     </section>
 
@@ -590,18 +605,31 @@
 
         <div class="space-y-4 text-xs sm:text-sm md:text-[15px] leading-relaxed lg:col-span-4 min-w-0" style="color: var(--text-secondary);">
           <p id="aboutBio1">
-            Saya adalah <strong style="color: var(--text-primary);">Danira Ariani Ningtyas</strong>, seorang Frontend Web &amp; Mobile Developer yang berfokus pada perancangan dan pengembangan antarmuka aplikasi mobile (Flutter &amp; GetX, serta Android native Kotlin) dan aplikasi web modern yang responsif, bersih, serta optimal secara visual.
+            Saya adalah <strong style="color: var(--text-primary);">Danira Ariani Ningtyas</strong>, lulusan Cum Laude D3 Rekayasa Perangkat Lunak Aplikasi Universitas Telkom (IPK 3.83/4.00) yang kini melanjutkan studi pada program ekstensi S1 Informatika.
           </p>
           <p id="aboutBio2">
-            Meraih predikat Cum Laude (IPK 3.83/4.00) dari D3 Rekayasa Perangkat Lunak Aplikasi Universitas Telkom dan kini menempuh program ekstensi S1 Informatika. Saya terbiasa menerjemahkan desain UI Figma menjadi kode siap produksi, mengintegrasikan REST API, menguji aplikasi lintas perangkat, serta membimbing mahasiswa sebagai Asisten Praktikum.
+            Memiliki pengalaman 1 tahun magang industri sebagai Front-End Mobile Developer serta rekam jejak pengembangan aplikasi mobile (Kotlin &amp; Flutter) dan website berbasis database (PHP, Laravel, SQL/MySQL, NoSQL MongoDB). Terbiasa menerjemahkan desain antarmuka Figma ke tampilan UI responsif, mengintegrasikan RESTful API (JSON), mengelola serta menghubungkan database dengan aplikasi, melakukan pengujian fitur, bug fixing, maintenance, hingga menyusun dokumentasi teknis dan laporan berkala tim IT.
           </p>
           <div class="pt-1">
             <a href="#portfolio" class="accent-text inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold hover:underline">
-              <span>Lihat Bukti Proyek &amp; Demo</span>
+              <span>Lihat Bukti Proyek, HKI &amp; Dokumentasi</span>
               <span>↗</span>
             </a>
           </div>
         </div>
+      </div>
+
+      <!-- Soft Skills & Engineering Work Ethic -->
+      <div class="reveal-item theme-surface rounded-3xl p-4 sm:p-6 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wider accent-text">
+            Soft Skills &amp; Engineering Work Ethic
+          </span>
+          <span class="text-[11px]" style="color: var(--text-muted);">
+            Teruji dalam 1 tahun magang industri, asisten praktikum &amp; koordinasi tim
+          </span>
+        </div>
+        <div id="softSkillsList" class="flex flex-wrap gap-2"></div>
       </div>
 
       <!-- Pendidikan & Pengalaman / Organisasi -->
@@ -625,18 +653,18 @@
     </section>
 
     <!-- ===================================================================
-         4. CORE ENGINEERING CAPABILITIES (KESIAPAN MOBILE & FRONTEND WEB)
+         4. CORE ENGINEERING CAPABILITIES (MOBILE, WEB, DATABASE, API & QA)
          =================================================================== -->
     <section id="readiness" class="scroll-mt-20 sm:scroll-mt-24 py-12 sm:py-16 space-y-8">
       <div class="reveal-item text-center space-y-3 max-w-2xl mx-auto px-1">
         <span class="inline-block rounded-full border border-white/10 bg-white/5 px-3.5 py-1 font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wider accent-text">
-          Engineering &amp; Delivery Readiness
+          Mobile (Kotlin/Flutter) • Web App • Database • REST API • QA &amp; Docs
         </span>
         <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
           Core Competencies
         </h2>
         <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
-          Kombinasi keahlian pengembangan antarmuka mobile (Android/iOS), rekayasa frontend web berfokus performa &amp; kenyamanan pengguna, integrasi REST API, pengujian lintas perangkat, serta dokumentasi teknis terstruktur.
+          Kesiapan teknis menyeluruh untuk pengembangan aplikasi mobile maupun website: pembuatan fitur (Kotlin, Flutter, Laravel, HTML/CSS/JS), implementasi UI sesuai desain Figma, integrasi REST API (JSON), pengelolaan &amp; koneksi database (SQL/NoSQL), pengujian, bug fixing, maintenance, hingga dokumentasi dan laporan berkala.
         </p>
       </div>
 
@@ -645,10 +673,16 @@
           Semua Kompetensi
         </button>
         <button type="button" onclick="filterCompetencies('mobile')" data-comp-filter="mobile" class="comp-filter-btn theme-surface rounded-xl px-3.5 sm:px-4 py-2 text-xs font-bold cursor-pointer">
-          📱 Mobile Development (Android &amp; iOS)
+          📱 Mobile Dev (Kotlin, Flutter &amp; iOS)
         </button>
         <button type="button" onclick="filterCompetencies('web')" data-comp-filter="web" class="comp-filter-btn theme-surface rounded-xl px-3.5 sm:px-4 py-2 text-xs font-bold cursor-pointer">
-          🌐 Frontend Web &amp; UI Performance
+          🌐 Web App &amp; Coding
+        </button>
+        <button type="button" onclick="filterCompetencies('data')" data-comp-filter="data" class="comp-filter-btn theme-surface rounded-xl px-3.5 sm:px-4 py-2 text-xs font-bold cursor-pointer">
+          🗄️ Database &amp; REST API
+        </button>
+        <button type="button" onclick="filterCompetencies('ops')" data-comp-filter="ops" class="comp-filter-btn theme-surface rounded-xl px-3.5 sm:px-4 py-2 text-xs font-bold cursor-pointer">
+          🛠️ Testing, Bug Fixing &amp; Docs
         </button>
       </div>
 
@@ -656,7 +690,7 @@
     </section>
 
     <!-- ===================================================================
-         6. PORTFOLIO SECTION (4 Tab: Projects, Certificates, Achievements, Tech Stack)
+         5. PORTFOLIO SECTION (4 Tab: Projects, Certificates, Achievements, Tech Stack)
          =================================================================== -->
     <section id="portfolio" class="scroll-mt-20 sm:scroll-mt-24 py-14 sm:py-20 space-y-8 sm:space-y-10">
       <div class="reveal-item text-center">
@@ -684,7 +718,7 @@
 
       <div id="portfolioTabContent" class="tab-panel-animate"></div>
 
-      <!-- Detail Proyek (Dokumentasi Gambar + Demo Video Layar HP Android & iOS + YouTube Demo + Tools Berikon) -->
+      <!-- Detail Proyek (Dokumentasi Gambar + Demo Video + External Demo + Tools Berikon) -->
       <div id="projectDetailPanel" class="hidden tab-panel-animate space-y-6 sm:space-y-8">
         <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs font-semibold" style="color: var(--text-secondary);">
           <button
@@ -739,7 +773,7 @@
             <div class="theme-surface overflow-hidden rounded-3xl p-4 sm:p-6 shadow-2xl space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
                 <span class="text-xs font-extrabold uppercase tracking-wider accent-text">Dokumentasi Proyek</span>
-                <div class="flex items-center gap-1.5 sm:gap-2">
+                <div id="detailDocControls" class="flex items-center gap-1.5 sm:gap-2">
                   <span id="detailDocCounter" class="font-mono text-[11px] mr-1" style="color: var(--text-muted);"></span>
                   <button
                     type="button"
@@ -770,7 +804,7 @@
                 <span id="detailDocFile" class="font-mono text-[10px] self-start sm:self-auto shrink-0 rounded-lg bg-white/5 px-2.5 py-1" style="color: var(--text-muted);"></span>
               </div>
 
-              <div class="flex flex-wrap items-center justify-between gap-1 pt-1">
+              <div id="detailDocThumbsHeader" class="flex flex-wrap items-center justify-between gap-1 pt-1">
                 <span class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">
                   Semua Slide Dokumentasi
                 </span>
@@ -786,7 +820,7 @@
                 <div>
                   <span class="text-xs font-extrabold uppercase tracking-wider accent-text">Demo Video Aplikasi (Layar HP)</span>
                   <p class="text-[11px] mt-0.5" style="color: var(--text-secondary);">
-                    Rekaman langsung di layar HP Android (assets/andoid.mp4) &amp; iOS (assets/ios.MOV)
+                    Rekaman langsung di layar HP Android &amp; iOS
                   </p>
                 </div>
                 <div id="videoPlatformSwitcher" class="flex flex-wrap items-center gap-2"></div>
@@ -803,13 +837,13 @@
               </div>
             </div>
 
-            <!-- 3. Tautan Langsung Video Demo YouTube (Untuk Proyek dengan Demo YouTube) -->
+            <!-- 3. Tautan Langsung Video Demo / Live Preview Eksternal -->
             <div id="detailYoutubeDemoSection" class="hidden theme-surface overflow-hidden rounded-3xl p-4 sm:p-6 shadow-2xl">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div class="space-y-1.5 min-w-0">
                   <span class="inline-flex items-center gap-1.5 rounded-full bg-rose-500/15 px-3 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-rose-400">
                     <span>▶</span>
-                    <span>YouTube Video Demo</span>
+                    <span>External Demo / Video Link</span>
                   </span>
                   <h4 id="detailYoutubeTitle" class="text-sm sm:text-base font-extrabold"></h4>
                   <p id="detailYoutubeSubtitle" class="text-xs leading-relaxed" style="color: var(--text-secondary);"></p>
@@ -822,7 +856,7 @@
                   class="accent-bg inline-flex shrink-0 items-center justify-center gap-2 rounded-xl px-5 py-3 text-xs font-bold"
                 >
                   <span>▶</span>
-                  <span>Buka di G.drive ↗</span>
+                  <span id="detailYoutubeLinkLabel">Buka Tautan ↗</span>
                 </a>
               </div>
             </div>
@@ -834,7 +868,7 @@
   </main>
 
   <!-- =====================================================================
-       7. FOOTER
+       6. FOOTER
        ===================================================================== -->
   <footer class="relative z-10 border-t border-white/10 py-10 sm:py-12">
     <div class="mx-auto w-full max-w-6xl px-4 sm:px-6 md:px-8">
@@ -842,7 +876,7 @@
         <div class="space-y-2 sm:col-span-5 min-w-0">
           <div id="footerBrand" class="text-base sm:text-lg font-extrabold tracking-tight">Danira Ariani Ningtyas</div>
           <p class="max-w-xs text-xs leading-relaxed" style="color: var(--text-secondary);">
-            Frontend Web &amp; Mobile Developer • S1 Informatika Universitas Telkom. Siap berkontribusi menghadirkan produk digital yang bersih, responsif, dan teruji.
+            Mobile Apps (Kotlin / Flutter) &amp; Web / Database Developer • S1 Informatika Universitas Telkom. Siap berkontribusi dalam pengembangan fitur aplikasi, implementasi UI, integrasi REST API, pengelolaan database, pengujian, bug fixing, maintenance, dan dokumentasi teknis.
           </p>
         </div>
 
@@ -958,9 +992,6 @@
       }
     }
 
-    /**
-     * Render QR Code WhatsApp asli pada sisi belakang kartu identitas 3D
-     */
     function renderWhatsAppCardQrCode() {
       const qrContainer = document.getElementById('whatsappCardQrCode');
       if (!qrContainer) return;
@@ -1000,6 +1031,24 @@
 
     function getToolBrandIcon(iconKey) {
       const icons = {
+        kotlin: {
+          bg: 'rgba(127, 82, 255, 0.22)',
+          border: 'rgba(167, 139, 250, 0.42)',
+          svg: `<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none">
+            <path d="M4 4H20L12 12L20 20H4V4Z" fill="#7F52FF"/>
+            <path d="M4 4H12L4 12V4Z" fill="#E44857"/>
+            <path d="M12 12L20 20H4L12 12Z" fill="#C711E1"/>
+          </svg>`,
+        },
+        android: {
+          bg: 'rgba(61, 220, 132, 0.20)',
+          border: 'rgba(61, 220, 132, 0.40)',
+          svg: `<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none">
+            <path d="M6 10C6 6.686 8.686 4 12 4C15.314 4 18 6.686 18 10V17C18 18.105 17.105 19 16 19H8C6.895 19 6 18.105 6 17V10Z" fill="#3DDC84"/>
+            <circle cx="9.5" cy="8" r="1" fill="#060913"/>
+            <circle cx="14.5" cy="8" r="1" fill="#060913"/>
+          </svg>`,
+        },
         flutter: {
           bg: 'rgba(2, 86, 155, 0.22)',
           border: 'rgba(56, 189, 248, 0.35)',
@@ -1095,14 +1144,6 @@
             <path d="M12 6C9.33 6 7.67 7.33 7 10C8 8.67 9.17 8.17 10.5 8.5C11.26 8.69 11.8 9.24 12.4 9.85C13.38 10.84 14.52 12 17 12C19.67 12 21.33 10.67 22 8C21 9.33 19.83 9.83 18.5 9.5C17.74 9.31 17.2 8.76 16.6 8.15C15.62 7.16 14.48 6 12 6ZM7 12C4.33 12 2.67 13.33 2 16C3 14.67 4.17 14.17 5.5 14.5C6.26 14.69 6.8 15.24 7.4 15.85C8.38 16.84 9.52 18 12 18C14.67 18 16.33 16.67 17 14C16 15.33 14.83 15.83 13.5 15.5C12.74 15.31 12.2 14.76 11.6 14.15C10.62 13.16 9.48 12 7 12Z" fill="#38BDF8"/>
           </svg>`,
         },
-        js: {
-          bg: 'rgba(247, 223, 30, 0.20)',
-          border: 'rgba(250, 204, 21, 0.40)',
-          svg: `<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none">
-            <rect x="3.5" y="3.5" width="17" height="17" rx="3" fill="#F7DF1E"/>
-            <text x="13" y="17.5" text-anchor="middle" fill="#0F172A" font-family="sans-serif" font-size="9" font-weight="900">JS</text>
-          </svg>`,
-        },
         firebase: {
           bg: 'rgba(245, 158, 11, 0.22)',
           border: 'rgba(251, 191, 36, 0.38)',
@@ -1128,23 +1169,33 @@
 
     /**
      * =====================================================================
-     * 1. DATA PORTOFOLIO LENGKAP DANIRA ARIANI NINGTYAS
+     * 1. DATA PORTOFOLIO FINAL DANIRA ARIANI NINGTYAS
      * =====================================================================
      */
     const PORTFOLIO_DATA = {
       name: 'Danira Ariani Ningtyas',
       roles: [
-        'Frontend Web & Mobile Developer',
-        'Flutter, GetX & Android (Kotlin) Dev',
-        'UI Implementation & REST API Integrator',
+        'Mobile Apps Developer (Kotlin & Flutter)',
+        'Full-Stack Web & Database Developer',
+        'REST API Integration & UI Specialist',
+        'QA Testing, Bug Fixing & Documentation',
       ],
       heroDescription:
-        'Lulusan Cum Laude D3 Rekayasa Perangkat Lunak Aplikasi Universitas Telkom (IPK 3.83/4.00) yang kini melanjutkan studi S1 Informatika. Berpengalaman 1 tahun magang sebagai Front-End Mobile Developer (Flutter, GetX, REST API, UI Figma) serta aktif sebagai Asisten Praktikum pemrograman dan basis data. Terampil membangun antarmuka mobile dan web responsif, menguji fungsionalitas lintas perangkat, serta menyusun dokumentasi teknis terstruktur.',
+        'Lulusan Cum Laude D3 Rekayasa Perangkat Lunak Aplikasi Universitas Telkom (IPK 3.83/4.00) dan mahasiswa S1 Informatika dengan 1 tahun pengalaman magang industri sebagai pengembang aplikasi. Teruji membangun aplikasi mobile Android (Kotlin & Flutter) dan website, mengimplementasikan tampilan UI sesuai desain Figma, mengintegrasikan REST API (JSON), mengelola serta menghubungkan database (SQL/MySQL & NoSQL MongoDB), melakukan testing, bug fixing, maintenance aplikasi, hingga menyusun dokumentasi teknis dan laporan berkala tim.',
       aboutBio1:
-        'Saya adalah Danira Ariani Ningtyas, seorang Frontend Web & Mobile Developer yang berfokus pada perancangan dan pengembangan antarmuka aplikasi mobile (Flutter & GetX, serta Android native Kotlin) dan aplikasi web modern yang responsif, bersih, serta optimal secara visual.',
+        'Saya adalah Danira Ariani Ningtyas, lulusan Cum Laude D3 Rekayasa Perangkat Lunak Aplikasi Universitas Telkom (IPK 3.83/4.00) yang kini menempuh pendidikan ekstensi S1 Informatika.',
       aboutBio2:
-        'Meraih predikat Cum Laude (IPK 3.83/4.00) dari D3 Rekayasa Perangkat Lunak Aplikasi Universitas Telkom dan kini menempuh program ekstensi S1 Informatika. Saya terbiasa menerjemahkan desain UI Figma menjadi kode siap produksi, mengintegrasikan REST API, menguji aplikasi lintas perangkat, serta membimbing mahasiswa sebagai Asisten Praktikum.',
+        'Berpengalaman 1 tahun magang industri sebagai Front-End Mobile Developer serta mengerjakan berbagai proyek aplikasi mobile (Android Kotlin & Flutter) dan website operasional (PHP, Laravel, SQL/MySQL, NoSQL MongoDB). Terbiasa menulis kode yang bersih dan terstruktur, mengimplementasikan UI sesuai desain Figma, mengintegrasikan RESTful API (JSON), menghubungkan database dengan aplikasi, melakukan pengujian fitur, bug fixing, maintenance, serta menyusun dokumentasi teknis dan laporan progres berkala bersama tim IT.',
       email: 'ariani.ixk@gmail.com',
+
+      softSkills: [
+        '🧠 Berpikir Logis & Problem Solving Terstruktur',
+        '⚡ Belajar Cepat & Adaptif (Kotlin, Swift, Flutter, Web & SQL)',
+        '💬 Komunikasi & Koordinasi Tim IT yang Efektif',
+        '🛡️ Tanggung Jawab Tinggi & Ketelitian Kualitas Kode',
+        '🤝 Bekerja Mandiri maupun Kolaboratif Lintas Divisi',
+        '📋 Dokumentasi Teknis & Laporan Berkala yang Rapi',
+      ],
 
       photos: {
         idCardPhoto: 'assets/profile.png',
@@ -1181,58 +1232,58 @@
 
       competencies: [
         {
-          domain: 'both',
-          badge: 'UI-TO-CODE & VISUAL DESIGN',
-          icon: '🎨',
-          title: 'Implementasi Desain UI ke Kode Responsif',
-          description:
-            'Menerjemahkan desain high-fidelity dari Figma menjadi komponen antarmuka Flutter maupun HTML5/Tailwind CSS yang presisi, konsisten, dan mendukung pengalaman pengguna yang intuitif.',
-          evidence: 'Terbukti pada 11 modul UI KedaiCas, KontrakanKita, & Portfolio Web',
-        },
-        {
           domain: 'mobile',
-          badge: 'ANDROID & IOS MOBILE DEV',
+          badge: 'ANDROID (KOTLIN) & CROSS-PLATFORM',
           icon: '📱',
-          title: 'Pengembangan Aplikasi Mobile (Flutter & Kotlin)',
+          title: 'Pengembangan Fitur Aplikasi Android (Kotlin & Flutter)',
           description:
-            'Menguasai pengembangan aplikasi mobile lintas platform menggunakan Flutter, Dart, dan state management GetX, serta fondasi pengembangan Android native menggunakan Kotlin (Nilai A pada mata kuliah Mobile Programming).',
-          evidence: '1 Tahun Magang Mobile Dev & Nilai A Mobile Programming (Kotlin)',
-        },
-        {
-          domain: 'both',
-          badge: 'API & DATA SYNCHRONIZATION',
-          icon: '🔌',
-          title: 'Integrasi REST API & Asynchronous State',
-          description:
-            'Berpengalaman mengintegrasikan endpoint REST API dari tim back-end, memetakan model data JSON, menangani state loading maupun error, serta menyinkronkan data poin, tier membership, dan katalog secara real-time.',
-          evidence: 'Dipublikasikan pada Paper Internasional IEEE ICITCOM 2026',
+            'Berpengalaman mengembangkan aplikasi Android native menggunakan Kotlin (nilai A mata kuliah Pemrograman Mobile) serta membangun 11 modul aplikasi mobile lintas platform menggunakan Flutter, Dart, dan GetX.',
+          evidence: 'Aplikasi Android Kotlin (Nilai A) & 1 Tahun Magang CoE SMART EV',
         },
         {
           domain: 'mobile',
-          badge: 'QA TESTING & BUG FIXING',
-          icon: '🛠️',
-          title: 'Pengujian Lintas Perangkat & Perbaikan Bug',
+          badge: 'FIGMA UI & CROSS-DEVICE TESTING',
+          icon: '🎨',
+          title: 'Implementasi UI Sesuai Desain & Pengujian Android / iOS',
           description:
-            'Melakukan verifikasi fungsional, responsivitas layout, dan debugging langsung pada smartphone fisik Android (Xiaomi Redmi 10), iOS Simulator (macOS/Xcode), serta berbagai peramban web.',
-          evidence: 'Demo video pengujian langsung layar HP Android & iOS tersedia',
+            'Menerjemahkan rancangan antarmuka Figma ke komponen UI yang presisi dan responsif, serta terbiasa menguji konsistensi tampilan dan interaksi pada perangkat fisik Android maupun iOS Simulator (Xcode/macOS).',
+          evidence: 'UI Figma KedaiCas & Pengujian Xiaomi Redmi 10 + iOS Simulator',
         },
         {
           domain: 'web',
-          badge: 'FRONTEND WEB PERFORMANCE',
-          icon: '⚡',
-          title: 'Performa Tampilan Web & Interaktivitas',
+          badge: 'WEB APP CODING & FEATURE DEV',
+          icon: '🌐',
+          title: 'Pembuatan & Pengembangan Aplikasi Website',
           description:
-            'Membangun antarmuka web modern yang ringan dengan animasi 60fps (Canvas API & hardware-accelerated CSS), struktur semantik bersih, serta pengelolaan data terstruktur untuk produk maupun sistem informasi.',
-          evidence: 'Arsitektur responsif pada Personal Web & Web Manajemen Sistem',
+            'Menulis, mengelola, dan mengembangkan fitur aplikasi web sesuai kebutuhan operasional menggunakan HTML5, CSS3, JavaScript, Tailwind CSS, PHP, dan Laravel dengan arsitektur MVC yang terstruktur.',
+          evidence: 'KontrakanKita, Sistem Informasi Manajemen Laundry & Asprak Web',
         },
         {
-          domain: 'both',
-          badge: 'DOCUMENTATION & REPORTING',
-          icon: '📑',
-          title: 'Dokumentasi Teknis & Laporan Berkala',
+          domain: 'data',
+          badge: 'SQL, MYSQL & NOSQL MONGODB',
+          icon: '🗄️',
+          title: 'Pengelolaan & Koneksi Database dengan Aplikasi',
           description:
-            'Terbiasa menyusun buku panduan pengguna (User Manual), spesifikasi prototipe HKI, diagram alur sistem (UML/ERD), slide presentasi, serta laporan progres berkala secara rapi dan terstruktur.',
-          evidence: 'User Manual KedaiCas, HKI Terdaftar & Laporan Magang 2 Semester',
+            'Menguasai perancangan database relasional (ERD, normalisasi, SQL Query CRUD/Join/Agregasi di MySQL) serta dasar NoSQL document-based (MongoDB) dan menghubungkannya secara aman ke aplikasi.',
+          evidence: 'Sertifikasi MongoDB University, Asprak Sistem Basis Data & Web CRUD',
+        },
+        {
+          domain: 'data',
+          badge: 'RESTFUL API & JSON INTEGRATION',
+          icon: '🔌',
+          title: 'Integrasi Aplikasi dengan REST API (JSON)',
+          description:
+            'Berpengalaman mengintegrasikan endpoint RESTful API berformat JSON ke dalam aplikasi mobile maupun web secara real-time, lengkap dengan penanganan state loading, error handling, dan sinkronisasi data.',
+          evidence: 'Sinkronisasi API KedaiCas (IEEE ICITCOM 2026) & ResepKita API',
+        },
+        {
+          domain: 'ops',
+          badge: 'QA, BUG FIXING, MAINTENANCE & DOCS',
+          icon: '🛠️',
+          title: 'Testing, Bug Fixing, Maintenance & Dokumentasi Berkala',
+          description:
+            'Melakukan pengujian fungsional fitur, mengidentifikasi dan memperbaiki bug, melakukan pembaruan aplikasi berkelanjutan, menyusun User Manual sederhana, serta membuat laporan kegiatan berkala kepada pembimbing.',
+          evidence: 'User Manual KedaiCas, Iterasi Weekly Streak & Laporan Magang 1 Tahun',
         },
       ],
 
@@ -1253,15 +1304,14 @@
         {
           id: 'coe-smart-ev',
           organization: 'Center of Excellence Smart Electric Vehicle (CoE SMART EV)',
-          role: 'Front-End Mobile Developer Intern (Fakultas Ilmu Terapan, Telkom University)',
+          role: 'Front-End Mobile Developer Intern (Mitra Industri: PT Baraya Telematika Nusantara)',
           period: 'Agustus 2025 – Agustus 2026',
           summary:
-            'Menjalani magang onsite selama satu tahun (dua semester) di CoE SMART EV Lantai 1 Gedung Fakultas Ilmu Terapan, Universitas Telkom, dengan fokus pada pengembangan front-end aplikasi mobile KedaiCas, pengujian kualitas fitur, serta penyusunan dokumentasi dan laporan progres berkala.',
+            'Menjalani magang onsite selama satu tahun (dua semester) di CoE SMART EV Lantai 1 Gedung Fakultas Ilmu Terapan, Universitas Telkom, bekerja sama dengan tim backend dan mitra industri PT Baraya Telematika Nusantara dalam pengembangan aplikasi mobile KedaiCas.',
           highlights: [
-            'Merancang antarmuka (UI) di Figma dan mengimplementasikan 11 modul gamifikasi serta dukungan pengguna pada aplikasi mobile KedaiCas menggunakan Flutter, Dart, dan GetX.',
-            'Mengintegrasikan endpoint REST API dari tim back-end untuk sinkronisasi poin, Weekly Charging Streak multiplier, 5 tier membership (Bronze–Diamond), reward, promo, badge, achievement, dan KedaiCas Wrapped.',
-            'Melakukan pengujian fitur & perbaikan bug pada perangkat fisik Android (Xiaomi Redmi 10) serta iOS Simulator (macOS/Xcode), disertai penyusunan buku panduan pengguna (User Manual).',
-            'Menyusun materi presentasi kemajuan, dokumentasi teknis, serta laporan kegiatan berkala kepada pembimbing akademik dan tim riset CoE SMART EV.',
+            'Mengimplementasikan tampilan UI 11 modul fitur sesuai rancangan desain Figma menggunakan Flutter, Dart, dan GetX serta mengintegrasikannya dengan RESTful API berformat JSON.',
+            'Melakukan pengujian fitur secara menyeluruh pada perangkat fisik Android (Xiaomi Redmi 10) dan iOS Simulator (macOS/Xcode), mengidentifikasi bug, serta melakukan perbaikan dan pembaruan fitur (termasuk pembaruan Daily Login menjadi Weekly Charging Streak).',
+            'Menyusun dokumen User Manual aplikasi yang terstruktur, membuat laporan progres berkala kepada pembimbing akademik maupun mitra industri, serta memublikasikan evaluasi sistem di IEEE ICITCOM 2026.',
           ],
           documentations: [
             {
@@ -1274,7 +1324,7 @@
             },
             {
               file: 'assets/smart-ev-diskusi.png',
-              caption: 'Diskusi Tim & Laporan Progres CoE SMART EV',
+              caption: 'Koordinasi Tim & Laporan Progres Berkala CoE SMART EV',
             },
           ],
         },
@@ -1284,10 +1334,10 @@
           role: 'Asisten Praktikum (Fakultas Ilmu Terapan)',
           period: '2025',
           summary:
-            'Mendampingi mahasiswa dalam sesi praktikum pengembangan aplikasi web modern, mencakup penyusunan struktur halaman, tata letak responsif, serta implementasi logika pemrograman web.',
+            'Mendampingi mahasiswa dalam sesi praktikum pengembangan aplikasi website menggunakan HTML5, CSS3, dan JavaScript, termasuk penulisan kode terstruktur dan perbaikan bug.',
           highlights: [
-            'Membimbing mahasiswa dalam memahami dan mempraktikkan HTML5, CSS3, JavaScript, serta dasar pemrograman web dinamis pada setiap modul praktikum.',
-            'Melakukan pendampingan teknis (debugging kode), evaluasi hasil pengerjaan modul, serta penilaian tugas praktikum secara objektif dan terstruktur.',
+            'Membimbing mahasiswa dalam menulis, mengelola, dan memperbaiki kode program web (HTML5, CSS3, JavaScript) serta implementasi tata letak responsif.',
+            'Melakukan pengecekan fungsionalitas aplikasi mahasiswa, membantu troubleshooting dan bug fixing, serta menyusun rekap nilai praktikum.',
           ],
           documentations: [
             {
@@ -1302,10 +1352,10 @@
           role: 'Asisten Praktikum (Fakultas Ilmu Terapan)',
           period: '2025',
           summary:
-            'Membimbing mahasiswa dalam perancangan model basis data relasional serta implementasi perintah SQL untuk pengelolaan dan manipulasi data secara terstruktur.',
+            'Membimbing mahasiswa dalam perancangan database relasional, pengelolaan tabel, serta penulisan SQL Query untuk integrasi data aplikasi.',
           highlights: [
-            'Mendampingi mahasiswa dalam penyusunan Entity Relationship Diagram (ERD), normalisasi tabel, serta penulisan query DDL dan DML menggunakan SQL.',
-            'Membantu analisis kesalahan (troubleshooting) query basis data dan melakukan evaluasi capaian praktikum sesuai standar kurikulum.',
+            'Mendampingi penyusunan Entity Relationship Diagram (ERD), normalisasi skema database, serta penulisan SQL Query (DDL, DML, join, dan agregasi data).',
+            'Membantu mengidentifikasi kesalahan query (debugging SQL) dan memastikan integritas relasi data pada studi kasus praktikum.',
           ],
           documentations: [
             {
@@ -1320,10 +1370,10 @@
           role: 'Ketua Bidang Dira Berkarya — Divisi PPRT',
           period: '2025',
           summary:
-            'Memimpin Bidang Dira Berkarya di bawah Divisi PPRT HIMADIRA Universitas Telkom dalam merancang serta mengoordinasikan program pengembangan karya dan kreativitas mahasiswa D3 RPLA.',
+            'Memimpin Bidang Dira Berkarya di bawah Divisi PPRT HIMADIRA Universitas Telkom dalam mengoordinasikan program pengembangan karya perangkat lunak dan kreativitas mahasiswa.',
           highlights: [
-            'Menginisiasi dan mengoordinasikan program kerja Bidang Dira Berkarya untuk mendorong produktivitas karya serta portofolio mahasiswa.',
-            'Berkolaborasi lintas divisi dalam perencanaan agenda organisasi, pembagian tugas tim, dan evaluasi pelaksanaan program.',
+            'Mengoordinasikan pelaksanaan program kerja pengembangan karya mahasiswa lintas divisi serta menyusun laporan evaluasi kegiatan secara berkala.',
+            'Membangun komunikasi aktif antaranggota tim untuk memastikan setiap agenda berjalan sesuai target waktu.',
           ],
           documentations: [
             {
@@ -1342,10 +1392,10 @@
           role: 'Wakil Internal',
           period: '2025',
           summary:
-            'Menjabat sebagai Wakil Internal Himpunan Gigabyte Universitas Telkom—sebuah organisasi roadshow yang berfokus mempromosikan Telkom University ke seluruh SMA di Garut—dengan tanggung jawab utama memperkuat komunikasi internal pengurus, soliditas anggota, serta kelancaran koordinasi organisasi.',
+            'Menjabat sebagai Wakil Internal Himpunan Gigabyte Universitas Telkom yang berfokus pada koordinasi internal pengurus dan pelaksanaan kegiatan roadshow promosi kampus ke SMA di Garut.',
           highlights: [
-            'Mengelola alur komunikasi internal antarbidang serta memantau partisipasi dan sinergi pengurus selama persiapan hingga pelaksanaan kegiatan roadshow promosi Telkom University ke seluruh SMA di Garut.',
-            'Mendampingi ketua himpunan dalam menjaga soliditas dan harmonisasi internal tim agar program kerja roadshow promosi kampus berjalan optimal dan terkoordinasi.',
+            'Mengelola komunikasi internal antarbidang dan memastikan kelancaran koordinasi tim selama persiapan hingga pelaksanaan kegiatan.',
+            'Mendampingi ketua himpunan dalam menjaga soliditas dan evaluasi kinerja internal organisasi.',
           ],
           documentations: [
             {
@@ -1366,8 +1416,8 @@
           summary:
             'Berpartisipasi aktif sebagai tim pelaksana dalam program pengabdian kepada masyarakat di Desa Cibiru Wetan, Kabupaten Bandung.',
           highlights: [
-            'Terlibat langsung dalam persiapan teknis, pendampingan peserta, dan pelaksanaan rangkaian kegiatan pemberdayaan masyarakat.',
-            'Bekerja sama dengan perangkat desa serta tim mahasiswa untuk memastikan kegiatan berjalan tertib dan memberikan dampak nyata bagi warga.',
+            'Terlibat langsung dalam persiapan teknis, pendampingan peserta, dan dokumentasi pelaksanaan kegiatan.',
+            'Bekerja sama dalam tim mahasiswa dan perangkat desa untuk menyukseskan program pemberdayaan warga.',
           ],
           documentations: [
             {
@@ -1386,10 +1436,10 @@
           role: 'Ketua Asisten Praktikum & Asisten Praktikum (Fakultas Ilmu Terapan)',
           period: '2024',
           summary:
-            'Dipercaya mengemban amanah sebagai Ketua Asisten Praktikum sekaligus pengajar pendamping pada mata kuliah Algoritma dan Pemrograman, mengoordinasikan tim asisten serta membimbing fondasi logika pemrograman mahasiswa.',
+            'Memimpin tim asisten praktikum pada mata kuliah Algoritma dan Pemrograman sekaligus membimbing mahasiswa dalam logika pemrograman dasar dan pemecahan masalah.',
           highlights: [
-            'Memimpin koordinasi tim asisten praktikum, penyusunan jadwal jaga laboratorium, penyelarasan rubrik penilaian, serta komunikasi antara dosen pengampu dan asisten.',
-            'Membimbing mahasiswa dalam memahami logika dasar algoritma, percabangan, perulangan, fungsi, dan pemecahan masalah terstruktur melalui praktik langsung.',
+            'Mengatur jadwal laboratorium, mengoordinasikan tim asisten, serta menyelaraskan standar penilaian dan laporan praktikum bersama dosen pengampu.',
+            'Membimbing mahasiswa dalam memahami struktur logika pemrograman, fungsi, array, dan debugging kode secara sistematis.',
           ],
           documentations: [
             {
@@ -1404,10 +1454,10 @@
           role: 'Staff Keamanan • No. Sertifikat: 139 /KMH08/IT-DEK/2024',
           period: '10 Oktober 2024 – 19 November 2024',
           summary:
-            'Berperan sebagai Staff Keamanan dalam rangkaian kepanitiaan Dies Natalis D3 Rekayasa Perangkat Lunak Aplikasi Universitas Telkom pada 10 Oktober 2024 – 19 November 2024.',
+            'Berperan sebagai Staff Keamanan dalam rangkaian kepanitiaan Dies Natalis D3 Rekayasa Perangkat Lunak Aplikasi Universitas Telkom.',
           highlights: [
-            'Menjaga ketertiban, keamanan area, dan kelancaran mobilisasi peserta selama rangkaian acara Dies Natalis D3 RPLA berlangsung.',
-            'Berkoordinasi aktif dengan panitia pelaksana dan bidang terkait untuk mengantisipasi kendala lapangan secara sigap.',
+            'Menjaga ketertiban, keamanan area, dan kelancaran rangkaian acara Dies Natalis D3 RPLA.',
+            'Berkoordinasi aktif dengan panitia lintas divisi selama pelaksanaan acara.',
           ],
           documentations: [
             {
@@ -1422,10 +1472,10 @@
           role: 'Staff Divisi LO • No. Sertifikat: 128/KMH08/IT-DEK/2024',
           period: '17 Oktober 2024 – 12 November 2024',
           summary:
-            'Berperan sebagai Staff Divisi Liaison Officer (LO) dalam kepanitiaan ONION 12ADIANT bertema "Shine Like a Diamond" di Telkom University pada 17 Oktober 2024 – 12 November 2024.',
+            'Berperan sebagai Staff Divisi Liaison Officer (LO) dalam kepanitiaan ONION 12ADIANT di Telkom University.',
           highlights: [
-            'Menjadi penghubung komunikasi utama serta pendamping koordinasi bagi peserta, tamu, dan pihak terkait selama kegiatan ONION 12ADIANT.',
-            'Memastikan penyampaian informasi jadwal, teknis acara, dan kebutuhan koordinasi berjalan akurat dan tepat waktu.',
+            'Menjadi penghubung komunikasi utama serta pendamping koordinasi bagi peserta dan pihak terkait selama kegiatan.',
+            'Memastikan penyampaian informasi teknis dan jadwal berjalan tepat waktu.',
           ],
           documentations: [
             {
@@ -1437,188 +1487,159 @@
       ],
 
       stats: [
-        { label: 'PROJECTS', caption: 'Karya mobile & web', value: 5, icon: '</>' },
-        { label: 'CERTIFICATES', caption: 'Sertifikasi & pelatihan', value: 4, icon: '🏅' },
+        { label: 'PROJECTS', caption: 'Aplikasi Mobile (Kotlin/Flutter) & Web/DB', value: 5, icon: '</>' },
+        { label: 'CERTIFICATES', caption: 'Sertifikasi & pelatihan teknis', value: 4, icon: '🏅' },
         { label: 'AWARDS & IP', caption: 'Publikasi IEEE, HKI & Cum Laude', value: 3, icon: '🏆' },
       ],
-
-      playlist: {
-        title: 'NgodingTime',
-        externalUrl: 'https://open.spotify.com',
-        tracks: [
-          {
-            title: 'About You',
-            artist: 'The 1975',
-            duration: '05:26',
-            src: 'assets/The 1975 - About You (Official).mp3',
-          },
-          {
-            title: 'Somebody Else',
-            artist: 'The 1975',
-            duration: '05:47',
-            src: 'assets/The 1975 - Somebody Else.mp3',
-          },
-          {
-            title: "I'm In Love With You",
-            artist: 'The 1975',
-            duration: '04:22',
-            src: 'assets/“I BELIEVE IM IN LOVE WITH YOU “ 🎸 (320 kbps).mp3',
-            altSrcs: [
-              'assets/“I BELIEVE IM IN LOVE WITH YOU” 🎸 (320 kbps).mp3',
-              'assets/“I BELIEVE IM IN LOVE WITH YOU ” 🎸 (320 kbps).mp3',
-            ],
-          },
-        ],
-      },
 
       projects: [
         {
           id: 'kedaicas',
           domain: 'mobile',
-          domainLabel: 'Mobile App (Android & iOS)',
+          domainLabel: 'Mobile App • Flutter, UI Figma & REST API',
           category: 'Mobile Application • CoE SMART EV',
-          title: 'KedaiCas — Gamified EV Charging App',
+          title: 'KedaiCas — Gamified EV Charging Mobile App',
           summary:
-            'Aplikasi mobile layanan pengisian daya kendaraan listrik (SPKLU) berbasis Flutter dengan 11 modul gamifikasi, integrasi REST API, serta pengujian lintas perangkat Android & iOS.',
+            'Aplikasi mobile pengisian daya kendaraan listrik (SPKLU) berbasis Flutter dengan 11 modul fitur, implementasi UI sesuai desain Figma, integrasi RESTful API (JSON), pengujian Android & iOS Simulator, serta dokumentasi User Manual.',
           description:
-            'Merancang antarmuka (UI) di Figma serta mengimplementasikan kode front-end mobile menggunakan Flutter, Dart, dan GetX pada proyek KedaiCas di CoE SMART EV Universitas Telkom untuk pengguna kendaraan listrik umum. Membangun 11 modul gamifikasi dan dukungan pengguna yang terintegrasi dengan layanan REST API, diuji pada perangkat Android & iOS Simulator, didokumentasikan dalam User Manual, serta dipublikasikan dalam paper internasional IEEE ICITCOM 2026.',
+            'Merancang tampilan antarmuka UI di Figma dan mengimplementasikan 11 modul fitur front-end mobile menggunakan Flutter, Dart, dan GetX pada proyek KedaiCas di CoE SMART EV Universitas Telkom bersama mitra industri PT Baraya Telematika Nusantara. Mengintegrasikan endpoint RESTful API berformat JSON dari tim backend, melakukan pengujian fitur serta bug fixing di perangkat Android (Xiaomi Redmi 10) dan iOS Simulator (Xcode), menyusun User Manual, dan memublikasikan evaluasi sistem di IEEE ICITCOM 2026.',
           engineeringMeta: {
             role: 'Front-End Mobile Developer & UI Designer (Figma)',
-            testing: 'Pengujian fitur & bug fixing pada Xiaomi Redmi 10 (Android 11) & iOS Simulator (Xcode)',
-            documentation: 'Mobile User Manual, Laporan Progres Berkala Magang & Paper IEEE ICITCOM 2026',
+            testing: 'Pengujian fitur & bug fixing pada Xiaomi Redmi 10 (Android 11) & iOS Simulator (macOS/Xcode)',
+            documentation: 'Mobile User Manual, Laporan Progres Berkala, Arsip HKI (001279290) & Paper IEEE ICITCOM 2026',
           },
           highlights: [
-            'Implementasi 11 modul lengkap: Perolehan Poin, Weekly Charging Streak multiplier, 5 tier Membership (Bronze–Diamond), Detail & Benefit Membership, Reward Kenaikan Membership, Promo, Badge, Achievement, KedaiCas Wrapped, dan FAQ Chat statis.',
-            'Integrasi REST API real-time untuk sinkronisasi status reward dan progres membership pengguna.',
-            'Pengujian kompatibilitas lintas platform (Android fisik & iOS Simulator), perbaikan bug pasca-evaluasi, serta penyusunan User Manual.',
+            'Mengimplementasikan tampilan UI sesuai desain Figma ke dalam 11 modul fitur: Perolehan Poin, Weekly Charging Streak multiplier, 5 tier Membership (Bronze–Diamond), Detail & Benefit Membership, Reward, Promo, Badge, Achievement, KedaiCas Wrapped, dan FAQ Chat.',
+            'Menghubungkan aplikasi dengan RESTful API berformat JSON untuk sinkronisasi data poin, progres membership, dan reward secara real-time.',
+            'Melakukan testing fitur, bug fixing, dan pembaruan aplikasi berkelanjutan (memigrasikan Daily Login menjadi Weekly Charging Streak).',
           ],
-          technologies: ['Flutter', 'Dart', 'GetX', 'REST API', 'Figma UI'],
+          technologies: ['Flutter', 'Dart', 'GetX', 'REST API (JSON)', 'Figma UI', 'Android & iOS Test'],
           toolsDetail: [
             {
-              name: 'Flutter',
+              name: 'Flutter & Dart',
               iconKey: 'flutter',
-              role: 'Framework utama untuk membangun 11 modul UI mobile lintas platform yang responsif.',
+              role: 'Pengembangan 11 modul UI mobile responsif, pemodelan data JSON, dan pemanggilan API asynchronous.',
             },
             {
-              name: 'Dart',
-              iconKey: 'dart',
-              role: 'Bahasa pemrograman untuk logika asynchronous, parsing JSON, dan pemodelan data.',
-            },
-            {
-              name: 'GetX',
+              name: 'GetX State Management',
               iconKey: 'getx',
-              role: 'Manajemen state reaktif, navigasi halaman, dan injeksi controller API.',
+              role: 'Pengelolaan state reaktif, injeksi controller API, dan navigasi antar-halaman.',
             },
             {
               name: 'Figma (UI Design)',
               iconKey: 'figma',
-              role: 'Merancang desain visual high-fidelity, ikon badge, dan hierarki komponen antarmuka.',
+              role: 'Perancangan dan penerjemahan komponen antarmuka aplikasi sesuai spesifikasi visual.',
             },
             {
-              name: 'REST API & Postman',
+              name: 'RESTful API & JSON',
               iconKey: 'api',
-              role: 'Integrasi dan pengujian endpoint data poin, streak, promo, serta tier membership.',
+              role: 'Integrasi dan pengujian endpoint data transaksi, streak, promo, dan status membership.',
             },
             {
-              name: 'VS Code, Android & Xcode',
+              name: 'Android & iOS Simulator (Xcode)',
+              iconKey: 'android',
+              role: 'Pengujian lintas platform, debugging, dan verifikasi tampilan sebelum rilis.',
+            },
+            {
+              name: 'Git, GitHub & User Manual',
               iconKey: 'vscode',
-              role: 'Lingkungan pengembangan dan verifikasi tampilan pada perangkat Android serta iOS Simulator.',
+              role: 'Pengelolaan kode sumber bersama tim dan penyusunan dokumentasi panduan pengguna.',
             },
           ],
           docsGallery: [
             {
               file: 'assets/kedaicas1.png',
               title: 'Dokumentasi KedaiCas 1',
-              caption: 'Tampilan layar & fitur gamifikasi aplikasi KedaiCas.',
+              caption: 'Tampilan layar & fitur gamifikasi aplikasi mobile KedaiCas.',
             },
             {
               file: 'assets/kedaicas2.png',
               title: 'Dokumentasi KedaiCas 2',
-              caption: 'Tampilan layar & fitur gamifikasi aplikasi KedaiCas.',
+              caption: 'Tampilan layar & fitur gamifikasi aplikasi mobile KedaiCas.',
             },
             {
               file: 'assets/kedaicas3.png',
               title: 'Dokumentasi KedaiCas 3',
-              caption: 'Tampilan layar & fitur gamifikasi aplikasi KedaiCas.',
+              caption: 'Tampilan layar & fitur gamifikasi aplikasi mobile KedaiCas.',
             },
             {
               file: 'assets/kedaicas4.png',
               title: 'Dokumentasi KedaiCas 4',
-              caption: 'Tampilan layar & fitur gamifikasi aplikasi KedaiCas.',
+              caption: 'Tampilan layar & fitur gamifikasi aplikasi mobile KedaiCas.',
             },
             {
               file: 'assets/kedaicas5.png',
               title: 'Dokumentasi KedaiCas 5',
-              caption: 'Tampilan layar & fitur gamifikasi aplikasi KedaiCas.',
+              caption: 'Tampilan layar & fitur gamifikasi aplikasi mobile KedaiCas.',
             },
             {
               file: 'assets/kedaicas6.png',
               title: 'Dokumentasi KedaiCas 6',
-              caption: 'Tampilan layar & fitur gamifikasi aplikasi KedaiCas.',
+              caption: 'Tampilan layar & fitur gamifikasi aplikasi mobile KedaiCas.',
             },
             {
               file: 'assets/kedaicas7.png',
               title: 'Dokumentasi KedaiCas 7',
-              caption: 'Tampilan layar & fitur gamifikasi aplikasi KedaiCas.',
+              caption: 'Tampilan layar & fitur gamifikasi aplikasi mobile KedaiCas.',
             },
           ],
           demoUrl: 'https://drive.google.com/drive/folders/1HZzu-gMMFmRM2u9Cb1Bh4k1T0kV-1JkQ?usp=sharing',
           demoLabel: 'Buka Folder Video Demo KedaiCas (Google Drive) ↗',
-          youtubeSubtitle: 'Folder Google Drive berisi rekaman video demo aplikasi KedaiCas.',
+          youtubeSubtitle: 'Folder Google Drive berisi rekaman video demo pengujian aplikasi mobile KedaiCas.',
           repoUrl: 'https://github.com/dnraa26',
-          previewLabel: 'Flutter Mobile App • 11 Gamification Modules (2026)',
+          previewLabel: 'Flutter Mobile App • 11 Modules & REST API (2026)',
         },
         {
           id: 'kontrakankita',
           domain: 'web',
-          domainLabel: 'Web UI & Database System',
-          category: 'Full-Stack Web Application',
-          title: 'KontrakanKita — Web Manajemen Indekos',
+          domainLabel: 'Web App, Laravel & SQL Database',
+          category: 'Full-Stack Web Application • End-to-End',
+          title: 'KontrakanKita — Website Manajemen & Katalog Indekos',
           summary:
-            'Aplikasi web untuk pengelolaan informasi kamar indekos, visualisasi ketersediaan unit, serta manajemen data penghuni secara terpusat dan terstruktur.',
+            'Aplikasi website lengkap untuk pengelolaan data indekos dan katalog hunian menggunakan PHP, Laravel, SQL/MySQL, HTML5, CSS3, dan Tailwind CSS dengan fitur CRUD, dashboard status kamar, serta pengujian sistem.',
           description:
-            'Merancang antarmuka (UI) sekaligus membangun aplikasi web manajemen indekos KontrakanKita menggunakan PHP, SQL, HTML5, CSS3, dan Tailwind CSS. Aplikasi ini memudahkan pemilik indekos mengelola data kamar dan penghuni, sekaligus membantu calon penyewa menelusuri unit yang tersedia secara informatif.',
+            'Membangun aplikasi website KontrakanKita secara end-to-end menggunakan PHP, Laravel, SQL/MySQL, HTML5, CSS3, dan Tailwind CSS. Mengelola serta menghubungkan database relasional dengan aplikasi web untuk operasi CRUD data kamar, data penyewa, pencarian hunian responsif, pengujian fungsionalitas, perbaikan bug, dan pemeliharaan fitur.',
           engineeringMeta: {
-            role: 'UI Designer & Full-Stack Web Developer',
-            testing: 'Pengujian validasi form, operasi CRUD SQL & responsivitas antarmuka Tailwind CSS',
-            documentation: 'Perancangan ERD database, diagram UML, desain UI Figma & 23 Dokumentasi Tampilan Sistem',
+            role: 'Full-Stack Web & Database Developer',
+            testing: 'Pengujian operasi CRUD database, validasi form, bug fixing & responsivitas lintas browser',
+            documentation: 'Perancangan ERD Database, Diagram UML, Desain Figma & 23 Slide Dokumentasi Sistem',
           },
           highlights: [
-            'Katalog kamar indekos lengkap dengan status ketersediaan unit, fasilitas, dan rincian harga sewa.',
-            'Manajemen data penghuni dan pengelolaan kamar terpusat berbasis basis data relasional SQL.',
-            'Antarmuka web responsif berbasis Tailwind CSS yang nyaman diakses melalui desktop maupun perangkat mobile.',
+            'Menulis, mengelola, dan mengembangkan fitur website manajemen indekos berbasis arsitektur MVC (PHP/Laravel).',
+            'Mengelola dan menghubungkan database relasional MySQL untuk penyimpanan data unit kamar, status ketersediaan, dan administrasi penghuni.',
+            'Melakukan pengujian sistem, identifikasi dan perbaikan bug, serta pembaruan tampilan responsif berbasis Tailwind CSS.',
           ],
-          technologies: ['HTML5', 'CSS3', 'Tailwind CSS', 'PHP', 'SQL', 'Figma UI'],
+          technologies: ['PHP / Laravel', 'SQL / MySQL', 'HTML5', 'CSS3', 'Tailwind CSS', 'Figma UI'],
           toolsDetail: [
             {
-              name: 'Tailwind CSS',
-              iconKey: 'tailwind',
-              role: 'Membangun styling antarmuka web modern yang responsif, rapi, dan konsisten di berbagai ukuran layar.',
-            },
-            {
-              name: 'PHP',
+              name: 'PHP / Laravel',
               iconKey: 'php',
-              role: 'Pemrosesan logika server-side, autentikasi admin, dan pengelolaan data transaksi kamar.',
+              role: 'Penulisan kode logika backend, autentikasi, routing, dan fitur CRUD aplikasi web.',
             },
             {
               name: 'SQL / MySQL',
               iconKey: 'sql',
-              role: 'Perancangan skema tabel kamar, data penghuni, dan riwayat hunian.',
+              role: 'Perancangan skema tabel relasional dan koneksi database dengan aplikasi website.',
+            },
+            {
+              name: 'Tailwind CSS',
+              iconKey: 'tailwind',
+              role: 'Implementasi antarmuka website modern yang responsif dan konsisten.',
             },
             {
               name: 'HTML5 & CSS3',
               iconKey: 'html',
-              role: 'Penyusunan struktur halaman katalog hunian dan komponen tata letak.',
+              role: 'Penyusunan struktur halaman katalog unit dan dashboard admin.',
             },
             {
               name: 'Figma (UI Design)',
               iconKey: 'figma',
-              role: 'Perancangan antarmuka katalog hunian dan dashboard pengelolaan sebelum tahap pengodean.',
+              role: 'Perancangan antarmuka web sebelum tahap implementasi kode.',
             },
             {
-              name: 'Laragon',
+              name: 'Laragon & DevTools',
               iconKey: 'server',
-              role: 'Server lokal untuk pengujian aplikasi web PHP dan manajemen basis data.',
+              role: 'Pengujian aplikasi lokal, debugging, dan pemeliharaan basis data.',
             },
           ],
           docsGallery: [
@@ -1648,49 +1669,133 @@
           ],
           demoUrl: '',
           repoUrl: 'https://github.com/dnraa26',
-          previewLabel: 'Web Application • Boarding House Management (2025)',
+          previewLabel: 'Web Application • PHP, Laravel & MySQL (2025)',
+        },
+        {
+          id: 'laundry-system',
+          domain: 'web',
+          domainLabel: 'Web System, MySQL & Maintenance',
+          category: 'Web Information System • April 2024',
+          title: 'Sistem Informasi Manajemen Laundry',
+          summary:
+            'Aplikasi website operasional dan pelaporan transaksi laundry (April 2024) menggunakan PHP, MySQL, HTML5, dan CSS3 dengan koneksi database relasional, pemantauan status pesanan, pengujian fitur, serta perbaikan bug.',
+          description:
+            'Dikerjakan pada bulan April 2024 menggunakan PHP, MySQL, HTML5, dan CSS3 untuk mengelola operasional harian layanan laundry. Menghubungkan aplikasi web dengan database MySQL untuk pencatatan data pelanggan, perhitungan otomatis biaya layanan, pembaruan status pengerjaan, pengujian alur transaksi, serta penyusunan rekap laporan.',
+          engineeringMeta: {
+            role: 'Web & Database Developer (April 2024)',
+            testing: 'Pengujian alur transaksi, akurasi kalkulasi biaya, validasi input & bug fixing',
+            documentation: 'Use Case Diagram, Activity Diagram & 8 Slide Dokumentasi Sistem (wos1.png – wos8.png)',
+          },
+          highlights: [
+            'Mengembangkan fitur input transaksi, kalkulasi biaya otomatis, dan pengelolaan status pesanan (Proses, Selesai, Diambil).',
+            'Mengelola dan menghubungkan database MySQL dengan aplikasi web untuk penyimpanan data pelanggan dan riwayat transaksi.',
+            'Melakukan pengujian aplikasi untuk memastikan sistem berjalan akurat dan bebas dari kesalahan pencatatan.',
+          ],
+          technologies: ['PHP', 'MySQL', 'HTML5', 'CSS3'],
+          toolsDetail: [
+            {
+              name: 'PHP',
+              iconKey: 'php',
+              role: 'Pengembangan kode backend transaksi order, pembaruan status, dan laporan.',
+            },
+            {
+              name: 'MySQL',
+              iconKey: 'sql',
+              role: 'Pengelolaan dan koneksi database relasional transaksi dan data pelanggan.',
+            },
+            {
+              name: 'HTML5 & CSS3',
+              iconKey: 'css',
+              role: 'Antarmuka form transaksi dan tabel dashboard pemantauan.',
+            },
+            {
+              name: 'Laragon',
+              iconKey: 'server',
+              role: 'Pengujian dan pemeliharaan lingkungan server web lokal.',
+            },
+          ],
+          docsGallery: [
+            {
+              file: 'assets/wos1.png',
+              title: 'Dokumentasi Manajemen Laundry 01',
+              caption: 'Dokumentasi proyek Sistem Informasi Manajemen Laundry (April 2024 — Slide 1 dari 8).',
+            },
+            {
+              file: 'assets/wos2.png',
+              title: 'Dokumentasi Manajemen Laundry 02',
+              caption: 'Dokumentasi proyek Sistem Informasi Manajemen Laundry (April 2024 — Slide 2 dari 8).',
+            },
+            {
+              file: 'assets/wos3.png',
+              title: 'Dokumentasi Manajemen Laundry 03',
+              caption: 'Dokumentasi proyek Sistem Informasi Manajemen Laundry (April 2024 — Slide 3 dari 8).',
+            },
+            {
+              file: 'assets/wos4.png',
+              title: 'Dokumentasi Manajemen Laundry 04',
+              caption: 'Dokumentasi proyek Sistem Informasi Manajemen Laundry (April 2024 — Slide 4 dari 8).',
+            },
+            {
+              file: 'assets/wos5.png',
+              title: 'Dokumentasi Manajemen Laundry 05',
+              caption: 'Dokumentasi proyek Sistem Informasi Manajemen Laundry (April 2024 — Slide 5 dari 8).',
+            },
+            {
+              file: 'assets/wos6.png',
+              title: 'Dokumentasi Manajemen Laundry 06',
+              caption: 'Dokumentasi proyek Sistem Informasi Manajemen Laundry (April 2024 — Slide 6 dari 8).',
+            },
+            {
+              file: 'assets/wos7.png',
+              title: 'Dokumentasi Manajemen Laundry 07',
+              caption: 'Dokumentasi proyek Sistem Informasi Manajemen Laundry (April 2024 — Slide 7 dari 8).',
+            },
+            {
+              file: 'assets/wos8.png',
+              title: 'Dokumentasi Manajemen Laundry 08',
+              caption: 'Dokumentasi proyek Sistem Informasi Manajemen Laundry (April 2024 — Slide 8 dari 8).',
+            },
+          ],
+          demoUrl: '',
+          repoUrl: 'https://github.com/dnraa26',
+          previewLabel: 'Web Information System • PHP & MySQL (April 2024)',
         },
         {
           id: 'resepkita',
           domain: 'mobile',
-          domainLabel: 'Mobile App & REST API',
+          domainLabel: 'Mobile App • Flutter & REST API',
           category: 'Mobile App Prototype • Sanbercode Project',
           title: 'ResepKita — Aplikasi Resep Masakan Mobile',
           summary:
-            'Prototipe aplikasi mobile pencarian resep masakan (proyek pelatihan Sanbercode) dengan autentikasi pengguna Firebase, katalog resep real-time dari public REST API, serta video demo aplikasi di YouTube.',
+            'Aplikasi mobile pencarian resep masakan (proyek pelatihan Sanbercode) dengan autentikasi pengguna Firebase, integrasi RESTful API (JSON) secara real-time, pengujian fitur, serta video demo di YouTube.',
           description:
-            'Membangun prototipe aplikasi mobile ResepKita sebagai proyek akhir pelatihan Mobile Development di Sanbercode menggunakan Flutter, yang terintegrasi dengan Firebase Authentication untuk keamanan akses pengguna serta konsumsi data katalog resep secara real-time melalui TheMealDB API.',
+            'Membangun aplikasi mobile ResepKita pada pelatihan Mobile Development di Sanbercode menggunakan Flutter dan Dart, yang terintegrasi dengan Firebase Authentication serta konsumsi data katalog resep berformat JSON secara real-time melalui TheMealDB RESTful API.',
           engineeringMeta: {
             role: 'Mobile Application Developer (Pelatihan Sanbercode)',
-            testing: 'Pengujian alur autentikasi, parsing JSON API & penanganan kondisi data kosong',
-            documentation: 'Dokumentasi arsitektur widget Flutter, integrasi endpoint TheMealDB, 8 Slide Dokumentasi & Video Demo YouTube',
+            testing: 'Pengujian alur autentikasi login/register, parsing JSON REST API & bug fixing tampilan',
+            documentation: 'Dokumentasi Integrasi API, 8 Slide Dokumentasi Layar & Video Demo YouTube',
           },
           highlights: [
-            'Sistem registrasi dan login pengguna terintegrasi menggunakan Firebase Authentication.',
-            'Eksplorasi serta pencarian resep berdasarkan kategori dan nama hidangan secara real-time dari TheMealDB API.',
-            'Tampilan detail komposisi bahan dan langkah memasak yang bersih, terstruktur, dan mudah dibaca.',
+            'Integrasi sistem autentikasi pengguna (registrasi & login) menggunakan Firebase Authentication.',
+            'Menghubungkan aplikasi mobile dengan TheMealDB RESTful API berformat JSON untuk pencarian dan detail resep secara real-time.',
+            'Pengujian fitur pencarian, perbaikan bug tampilan, serta pembuatan dokumentasi dan video demo aplikasi.',
           ],
-          technologies: ['Flutter', 'Dart', 'Firebase Auth', 'TheMealDB API'],
+          technologies: ['Flutter', 'Dart', 'Firebase Auth', 'REST API (JSON)'],
           toolsDetail: [
             {
-              name: 'Flutter',
+              name: 'Flutter & Dart',
               iconKey: 'flutter',
-              role: 'Membangun antarmuka katalog resep, kartu kategori, dan halaman detail hidangan.',
-            },
-            {
-              name: 'Dart',
-              iconKey: 'dart',
-              role: 'Mengelola pemanggilan API asynchronous dan pemetaan model data resep.',
+              role: 'Implementasi antarmuka katalog resep, kartu kategori, dan halaman detail hidangan.',
             },
             {
               name: 'Firebase Authentication',
               iconKey: 'firebase',
-              role: 'Mengelola autentikasi login dan registrasi akun pengguna aplikasi.',
+              role: 'Mengelola autentikasi akun pengguna secara aman.',
             },
             {
-              name: 'TheMealDB REST API',
+              name: 'TheMealDB REST API (JSON)',
               iconKey: 'api',
-              role: 'Sumber data resep masakan, foto hidangan, dan daftar takaran bahan secara dinamis.',
+              role: 'Integrasi data resep masakan, gambar hidangan, dan komposisi bahan.',
             },
           ],
           docsGallery: [
@@ -1741,95 +1846,6 @@
           repoUrl: 'https://github.com/dnraa26',
           previewLabel: 'Mobile Prototype • Sanbercode Project (2025)',
         },
-        {
-          id: 'laundry-system',
-          domain: 'web',
-          domainLabel: 'Web Dashboard & Reporting',
-          category: 'Web Information System • April 2024',
-          title: 'Sistem Informasi Manajemen Laundry',
-          summary:
-            'Aplikasi web operasional (dikerjakan pada bulan April 2024) dengan antarmuka pemantauan status pesanan, kalkulasi biaya otomatis, dan laporan transaksi terstruktur.',
-          description:
-            'Dikerjakan pada bulan April 2024 dengan mengembangkan aplikasi web manajemen operasional laundry berbasis PHP, MySQL, HTML5, dan CSS3 untuk mencatat data pelanggan, jenis layanan, perhitungan biaya otomatis, pelacakan status pengerjaan, serta rekap laporan transaksi secara akurat.',
-          engineeringMeta: {
-            role: 'Frontend & Backend Web Developer (April 2024)',
-            testing: 'Pengujian akurasi kalkulasi transaksi & alur perubahan status pesanan',
-            documentation: 'Use Case Diagram, Activity Diagram & 8 Slide Dokumentasi Sistem (wos1.png – wos8.png)',
-          },
-          highlights: [
-            'Pencatatan order masuk, pilihan paket layanan, dan kalkulasi total biaya otomatis.',
-            'Pembaruan status pengerjaan cucian (Proses, Selesai, Diambil) untuk meminimalkan kesalahan pencatatan manual.',
-            'Rekapitulasi riwayat transaksi harian dan bulanan berbasis basis data MySQL.',
-          ],
-          technologies: ['HTML5', 'CSS3', 'PHP', 'MySQL'],
-          toolsDetail: [
-            {
-              name: 'PHP',
-              iconKey: 'php',
-              role: 'Logika transaksi order, pembaruan status layanan, dan penyusunan rekap laporan.',
-            },
-            {
-              name: 'MySQL',
-              iconKey: 'sql',
-              role: 'Penyimpanan relasional data pelanggan, paket layanan, dan detail transaksi.',
-            },
-            {
-              name: 'HTML5 & CSS3',
-              iconKey: 'css',
-              role: 'Antarmuka form input pesanan dan tabel pemantauan status cucian.',
-            },
-            {
-              name: 'Laragon',
-              iconKey: 'server',
-              role: 'Lingkungan pengujian web dan manajemen basis data lokal.',
-            },
-          ],
-          docsGallery: [
-            {
-              file: 'assets/wos1.png',
-              title: 'Dokumentasi Manajemen Laundry 01',
-              caption: 'Dokumentasi proyek Sistem Informasi Manajemen Laundry (April 2024 — Slide 1 dari 8).',
-            },
-            {
-              file: 'assets/wos2.png',
-              title: 'Dokumentasi Manajemen Laundry 02',
-              caption: 'Dokumentasi proyek Sistem Informasi Manajemen Laundry (April 2024 — Slide 2 dari 8).',
-            },
-            {
-              file: 'assets/wos3.png',
-              title: 'Dokumentasi Manajemen Laundry 03',
-              caption: 'Dokumentasi proyek Sistem Informasi Manajemen Laundry (April 2024 — Slide 3 dari 8).',
-            },
-            {
-              file: 'assets/wos4.png',
-              title: 'Dokumentasi Manajemen Laundry 04',
-              caption: 'Dokumentasi proyek Sistem Informasi Manajemen Laundry (April 2024 — Slide 4 dari 8).',
-            },
-            {
-              file: 'assets/wos5.png',
-              title: 'Dokumentasi Manajemen Laundry 05',
-              caption: 'Dokumentasi proyek Sistem Informasi Manajemen Laundry (April 2024 — Slide 5 dari 8).',
-            },
-            {
-              file: 'assets/wos6.png',
-              title: 'Dokumentasi Manajemen Laundry 06',
-              caption: 'Dokumentasi proyek Sistem Informasi Manajemen Laundry (April 2024 — Slide 6 dari 8).',
-            },
-            {
-              file: 'assets/wos7.png',
-              title: 'Dokumentasi Manajemen Laundry 07',
-              caption: 'Dokumentasi proyek Sistem Informasi Manajemen Laundry (April 2024 — Slide 7 dari 8).',
-            },
-            {
-              file: 'assets/wos8.png',
-              title: 'Dokumentasi Manajemen Laundry 08',
-              caption: 'Dokumentasi proyek Sistem Informasi Manajemen Laundry (April 2024 — Slide 8 dari 8).',
-            },
-          ],
-          demoUrl: '',
-          repoUrl: 'https://github.com/dnraa26',
-          previewLabel: 'Web Information System • Laundry Operations (April 2024)',
-        },
       ],
 
       certificates: [
@@ -1845,7 +1861,7 @@
         },
         {
           id: 'cert-mongodb',
-          title: 'MongoDB & Database Fundamentals',
+          title: 'MongoDB & Database Fundamentals (NoSQL Document-Based)',
           issuer: 'MongoDB University',
           year: '2025',
           images: [
@@ -1872,7 +1888,7 @@
         },
         {
           id: 'cert-ccna',
-          title: 'CCNA',
+          title: 'CCNA (Cisco Certified Network Associate Training)',
           issuer: 'Cisco Networking Academy',
           year: '2025',
           images: [
@@ -1888,7 +1904,7 @@
           title: 'Publikasi Ilmiah Internasional IEEE ICITCOM 2026',
           issuer: 'IEEE International Conference (ICITCOM)',
           description:
-            'Penulis pendamping pada konferensi internasional IEEE ICITCOM 2026 dengan judul paper "Design and Evaluation of Application Programming Interface Based Reward State Synchronization for Gamified Electric Vehicle Charging Applications".',
+            'Penulis utama bersama tim dosen pada konferensi internasional IEEE ICITCOM 2026 dengan judul paper "Design and Evaluation of Application Programming Interface Based Reward State Synchronization for Gamified Electric Vehicle Charging Applications".',
           images: [
             {
               file: 'assets/publikasi.png',
@@ -1932,125 +1948,118 @@
 
       techStack: [
         {
+          name: 'Kotlin',
+          color: '#7F52FF',
+          code: 'KT',
+          category: 'Android Native Dev',
+          experience: 'Mengembangkan aplikasi Android native berbasis Kotlin dengan implementasi tata letak UI terstruktur dan pengujian fitur (meraih nilai A).',
+        },
+        {
           name: 'Flutter',
           color: '#02569B',
           code: 'FL',
-          category: 'Mobile Framework',
-          experience: 'Membangun 11 modul gamifikasi & UI aplikasi KedaiCas serta prototipe ResepKita menggunakan arsitektur terstruktur dan widget responsif.',
+          category: 'Cross-Platform Mobile',
+          experience: 'Membangun 11 modul UI aplikasi KedaiCas serta aplikasi ResepKita dengan performa responsif dan arsitektur modular.',
         },
         {
           name: 'Dart',
           color: '#0175C2',
           code: 'DT',
-          category: 'Programming Language',
-          experience: 'Mengembangkan logika front-end asynchronous (Future/async-await), model parsing JSON REST API, dan state controller.',
+          category: 'Mobile Programming',
+          experience: 'Menulis kode asynchronous (async/await), pemodelan data JSON dari REST API, serta logika state aplikasi mobile.',
         },
         {
           name: 'GetX',
           color: '#8b5cf6',
           code: 'GX',
-          category: 'State Management',
-          experience: 'Mengelola reactive state (.obs/Obx), dependency injection controller, dan navigasi antar-modul pada aplikasi KedaiCas.',
+          category: 'State & Navigation',
+          experience: 'Mengelola reactive state, dependency injection controller API, dan routing halaman pada aplikasi KedaiCas.',
         },
         {
-          name: 'Kotlin',
-          color: '#7F52FF',
-          code: 'KT',
-          category: 'Android Native',
-          experience: 'Mengembangkan aplikasi Android native pada proyek mata kuliah Mobile Programming dan meraih nilai akhir A.',
+          name: 'iOS / Xcode Test',
+          color: '#0284c7',
+          code: 'iOS',
+          category: 'Cross-Device QA',
+          experience: 'Melakukan pengujian tampilan UI dan alur fungsional aplikasi pada iOS Simulator (Xcode/macOS) serta perangkat fisik Android.',
         },
         {
-          name: 'HTML5',
-          color: '#e34f26',
-          code: 'H5',
-          category: 'Web Markup',
-          experience: 'Menyusun struktur semantik halaman web pada KontrakanKita, Sistem Informasi Laundry, dan website portofolio interaktif.',
+          name: 'RESTful API & JSON',
+          color: '#10b981',
+          code: '{ }',
+          category: 'API Integration',
+          experience: 'Menghubungkan endpoint REST API berformat JSON ke antarmuka mobile dan web, lengkap dengan validasi dan sinkronisasi data.',
         },
         {
-          name: 'CSS3',
-          color: '#1572b6',
-          code: 'C3',
-          category: 'Web Styling',
-          experience: 'Menerapkan tata letak Flexbox/Grid, animasi transisi halus, dan desain responsif lintas ukuran layar.',
+          name: 'Figma (UI Design)',
+          color: '#f24e1e',
+          code: 'FG',
+          category: 'UI Implementation',
+          experience: 'Merancang dan menerjemahkan desain antarmuka Figma ke dalam tampilan aplikasi mobile dan web secara presisi.',
         },
         {
-          name: 'JavaScript',
-          color: '#f7df1e',
-          code: 'JS',
-          darkText: true,
-          category: 'Web Scripting',
-          experience: 'Membangun interaktivitas DOM, simulasi fisika kartu 3D, manipulasi HTML5 Canvas, dan konsumsi API asinkron.',
-        },
-        {
-          name: 'Tailwind CSS',
-          color: '#38bdf8',
-          code: 'TW',
-          category: 'CSS Framework',
-          experience: 'Membangun antarmuka web modern yang responsif dan konsisten pada aplikasi KontrakanKita serta website portofolio interaktif.',
-        },
-        {
-          name: 'PHP',
+          name: 'PHP / Laravel',
           color: '#777bb4',
           code: 'PHP',
-          category: 'Web Backend',
-          experience: 'Mengembangkan sistem CRUD, autentikasi admin, dan pemrosesan transaksi pada aplikasi web KontrakanKita & Manajemen Laundry.',
+          category: 'Web Application Dev',
+          experience: 'Menulis, mengelola, dan mengembangkan fitur aplikasi website berbasis MVC, autentikasi, serta operasi CRUD pada KontrakanKita & Manajemen Laundry.',
         },
         {
           name: 'SQL / MySQL',
           color: '#00758f',
           code: 'SQL',
           category: 'Relational Database',
-          experience: 'Merancang tabel relasional, query pengelolaan data kamar indekos, pelanggan, dan riwayat transaksi web.',
+          experience: 'Mengelola dan menghubungkan database relasional (ERD, normalisasi, query DDL/DML/Join) dengan aplikasi web.',
         },
         {
-          name: 'Python',
-          color: '#3776ab',
-          code: 'PY',
-          category: 'Scripting & Analysis',
-          experience: 'Digunakan untuk pemrograman skrip otomasi dan analisis tantangan kriptografi pada kompetisi Capture The Flag (CTF).',
+          name: 'NoSQL / MongoDB',
+          color: '#16a34a',
+          code: 'MDB',
+          category: 'Document Database',
+          experience: 'Tersertifikasi MongoDB University; memahami pengelolaan struktur data dokumen (JSON/BSON) dan operasi query NoSQL.',
         },
         {
-          name: 'R / RStudio',
-          color: '#276dc3',
-          code: 'R',
-          category: 'Data & Statistics',
-          experience: 'Melakukan pengolahan data statistik, uji deskriptif, dan visualisasi grafik pada proyek analisis data akademik.',
+          name: 'HTML5 & CSS3',
+          color: '#e34f26',
+          code: 'WEB',
+          category: 'Frontend Web Core',
+          experience: 'Membangun struktur halaman website yang semantik, rapi, dan responsif di berbagai ukuran layar.',
         },
         {
-          name: 'Figma (UI)',
-          color: '#f24e1e',
-          code: 'FG',
-          category: 'UI Design Tool',
-          experience: 'Membuat desain antarmuka high-fidelity, komponen badge, gradasi warna, dan sistem tampilan sebelum implementasi ke kode.',
+          name: 'JavaScript',
+          color: '#f7df1e',
+          code: 'JS',
+          darkText: true,
+          category: 'Web Interactivity',
+          experience: 'Mengembangkan interaktivitas frontend, validasi form, manipulasi DOM, dan konsumsi data API.',
         },
         {
-          name: 'REST API',
-          color: '#10b981',
-          code: '{ }',
-          category: 'API Integration',
-          experience: 'Mengintegrasikan endpoint backend pada KedaiCas serta mengonsumsi API publik TheMealDB pada aplikasi ResepKita.',
+          name: 'Tailwind CSS',
+          color: '#38bdf8',
+          code: 'TW',
+          category: 'Modern CSS Framework',
+          experience: 'Membangun antarmuka website modern dan responsif secara cepat pada proyek KontrakanKita dan portofolio web.',
         },
         {
           name: 'Firebase',
           color: '#f59e0b',
           code: 'FB',
           darkText: true,
-          category: 'Cloud Auth & Services',
-          experience: 'Mengimplementasikan Firebase Authentication untuk fitur registrasi dan login pengguna pada prototipe ResepKita.',
+          category: 'Auth & Cloud Service',
+          experience: 'Mengimplementasikan Firebase Authentication untuk fitur registrasi dan login pengguna pada aplikasi ResepKita.',
         },
         {
-          name: 'Git',
+          name: 'Git & GitHub',
           color: '#f05032',
-          code: 'GT',
-          category: 'Version Control',
-          experience: 'Mengelola version control kode sumber, branching fitur, dan sinkronisasi kolaborasi bersama tim backend.',
+          code: 'GIT',
+          category: 'Version Control & Team',
+          experience: 'Mengelola repository kode, kolaborasi tim IT, pelacakan bug fixing, serta pemeliharaan versi aplikasi.',
         },
         {
-          name: 'GitHub',
-          color: '#64748b',
-          code: 'GH',
-          category: 'Repository Hosting',
-          experience: 'Menyimpan repositori proyek mobile & web, dokumentasi kode, serta mengelola kolaborasi pengembangan tim.',
+          name: 'QA & User Manual',
+          color: '#0d9488',
+          code: 'DOC',
+          category: 'Testing & Reporting',
+          experience: 'Melakukan pengujian fitur, identifikasi bug, penyusunan User Manual sederhana, dan laporan progres berkala.',
         },
       ],
     };
@@ -2076,7 +2085,7 @@
 
     /**
      * =====================================================================
-     * 10 WARNA TEMA + BACKGROUND DINAMIS (DARK & LIGHT)
+     * 2. 10 WARNA TEMA + BACKGROUND DINAMIS (DARK & LIGHT)
      * =====================================================================
      */
     const ACCENT_PALETTES = {
@@ -2453,8 +2462,8 @@
         ctx.shadowColor = palette.accent;
         ctx.shadowBlur = 10;
         ctx.fillText('<DaniraDev />', 16, 28);
-        ctx.fillText('Web • Flutter', Math.max(16, w - 108), 48);
-        ctx.fillText('mask.activate();', 16, h - 46);
+        ctx.fillText('KT • SQL', Math.max(16, w - 92), 48);
+        ctx.fillText('api.sync();', 16, h - 46);
         ctx.shadowBlur = 0;
 
         ctx.strokeStyle = palette.accent;
@@ -2762,11 +2771,16 @@
 
     /**
      * =====================================================================
-     * 6. KARTU IDENTITAS BERTALI INTERAKTIF (Spring-Pendulum Physics + 3D Flip)
+     * 6. KARTU IDENTITAS BERTALI INTERAKTIF (ANTI-BUG MOBILE & DESKTOP)
      * =====================================================================
      */
+    let toggleIdCardFlip = function () {};
+
     try {
       const card3D = document.getElementById('idCard3D');
+      const frontFace = document.getElementById('idCardFrontFace');
+      const backFace = document.getElementById('idCardBackFace');
+      const flipBtnLabel = document.getElementById('flipCardBtnLabel');
       const canvas = document.getElementById('lanyardCanvas');
       const ctx = canvas.getContext('2d');
 
@@ -2780,6 +2794,7 @@
       let targetFlipY = 0;
 
       let isDragging = false;
+      let activePointerId = null;
       let dragStartX = 0;
       let dragStartY = 0;
       let startPosX = 0;
@@ -2787,17 +2802,40 @@
       let movedDistance = 0;
       let idleTime = 0;
 
+      toggleIdCardFlip = function () {
+        targetFlipY = targetFlipY === 0 ? 180 : 0;
+        velRotZ += (Math.random() > 0.5 ? 1 : -1) * 2.2;
+        if (flipBtnLabel) {
+          flipBtnLabel.textContent =
+            targetFlipY === 180 ? 'Putar Kartu (Lihat Profil)' : 'Putar Kartu (Lihat QR WA)';
+        }
+      };
+
       function getClampBounds() {
         const isMobile = window.innerWidth < 640;
         const isTablet = window.innerWidth < 1024;
         return {
-          maxX: isMobile ? 42 : isTablet ? 80 : 135,
-          maxY: isMobile ? 38 : isTablet ? 70 : 105,
+          maxX: isMobile ? 36 : isTablet ? 80 : 135,
+          maxY: isMobile ? 32 : isTablet ? 70 : 105,
         };
+      }
+
+      function finishDragInteraction(shouldFlipOnTap) {
+        if (!isDragging) return;
+        isDragging = false;
+        if (activePointerId !== null && card3D.releasePointerCapture) {
+          try { card3D.releasePointerCapture(activePointerId); } catch (_) {}
+        }
+        activePointerId = null;
+
+        if (shouldFlipOnTap && movedDistance < 15) {
+          toggleIdCardFlip();
+        }
       }
 
       card3D.addEventListener('pointerdown', (e) => {
         isDragging = true;
+        activePointerId = e.pointerId;
         movedDistance = 0;
         dragStartX = e.clientX;
         dragStartY = e.clientY;
@@ -2812,6 +2850,8 @@
 
       window.addEventListener('pointermove', (e) => {
         if (!isDragging) return;
+        if (activePointerId !== null && e.pointerId !== activePointerId) return;
+
         const dx = e.clientX - dragStartX;
         const dy = e.clientY - dragStartY;
         movedDistance = Math.hypot(dx, dy);
@@ -2827,16 +2867,16 @@
       });
 
       window.addEventListener('pointerup', (e) => {
-        if (!isDragging) return;
-        isDragging = false;
-        if (card3D.releasePointerCapture) {
-          try { card3D.releasePointerCapture(e.pointerId); } catch (_) {}
-        }
+        if (activePointerId !== null && e.pointerId !== activePointerId) return;
+        finishDragInteraction(true);
+      });
 
-        if (movedDistance < 7) {
-          targetFlipY = targetFlipY === 0 ? 180 : 0;
-          velRotZ += (Math.random() > 0.5 ? 1 : -1) * 2.2;
-        }
+      window.addEventListener('pointercancel', () => {
+        finishDragInteraction(false);
+      });
+
+      window.addEventListener('blur', () => {
+        finishDragInteraction(false);
       });
 
       function drawLanyardStrap() {
@@ -2908,12 +2948,26 @@
         velRotZ = (velRotZ + (targetRotZ - rotZ) * 0.14) * 0.82;
         rotZ += velRotZ;
 
-        flipY += (targetFlipY - flipY) * 0.12;
+        flipY += (targetFlipY - flipY) * 0.14;
+        if (Math.abs(targetFlipY - flipY) < 0.05) {
+          flipY = targetFlipY;
+        }
+
+        // Isolasi visibilitas sisi depan & belakang saat melewati 90 derajat
+        const isBackVisible = flipY > 90;
+        if (frontFace && backFace) {
+          frontFace.style.visibility = isBackVisible ? 'hidden' : 'visible';
+          frontFace.style.pointerEvents = isBackVisible ? 'none' : 'auto';
+          backFace.style.visibility = isBackVisible ? 'visible' : 'hidden';
+          backFace.style.pointerEvents = isBackVisible ? 'auto' : 'none';
+        }
 
         const tiltY = posX * 0.14 + flipY;
         const tiltX = -posY * 0.09;
 
-        card3D.style.transform = `translate3d(${posX.toFixed(2)}px, ${posY.toFixed(2)}px, 0) rotateZ(${rotZ.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg) rotateX(${tiltX.toFixed(2)}deg)`;
+        const transformValue = `translate3d(${posX.toFixed(2)}px, ${posY.toFixed(2)}px, 0) rotateZ(${rotZ.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg) rotateX(${tiltX.toFixed(2)}deg)`;
+        card3D.style.transform = transformValue;
+        card3D.style.webkitTransform = transformValue;
 
         drawLanyardStrap();
         requestAnimationFrame(animateCard);
@@ -3122,7 +3176,7 @@
     }
 
     function populateContent() {
-      document.title = `${PORTFOLIO_DATA.name} | Frontend Web & Mobile Developer`;
+      document.title = `${PORTFOLIO_DATA.name} | Mobile Apps (Kotlin/Flutter) & Web/Database Developer`;
       document.getElementById('heroDescription').textContent = PORTFOLIO_DATA.heroDescription;
       document.getElementById('idCardName').textContent = PORTFOLIO_DATA.name;
       document.getElementById('idCardBackName').textContent = PORTFOLIO_DATA.name;
@@ -3161,6 +3215,19 @@
           </a>
         `;
       });
+
+      const softSkillsList = document.getElementById('softSkillsList');
+      if (softSkillsList && Array.isArray(PORTFOLIO_DATA.softSkills)) {
+        softSkillsList.innerHTML = PORTFOLIO_DATA.softSkills
+          .map(
+            (skill) => `
+            <span class="rounded-xl border border-white/10 bg-white/5 px-3 py-1.5 text-[11px] sm:text-xs font-semibold">
+              ${skill}
+            </span>
+          `
+          )
+          .join('');
+      }
 
       const eduList = document.getElementById('educationList');
       PORTFOLIO_DATA.education.forEach((e) => {
@@ -3225,12 +3292,6 @@
       });
 
       filterCompetencies('all');
-
-      document.getElementById('playlistTitle').textContent = PORTFOLIO_DATA.playlist.title;
-      document.getElementById('playlistOwner').textContent = `${PORTFOLIO_DATA.name} • The 1975 Mix`;
-      document.getElementById('playlistExternalLink').href = PORTFOLIO_DATA.playlist.externalUrl;
-      initRealAudioPlayer();
-
       switchPortfolioTab('projects');
     }
 
@@ -3297,193 +3358,7 @@
 
     /**
      * =====================================================================
-     * 9. PEMUTAR AUDIO MP3 ASLI (TERHUBUNG KE FOLDER ASSETS/)
-     * =====================================================================
-     */
-    let activeTrackIdx = 0;
-    let isPlayingAudio = false;
-    const realAudio = new Audio();
-    realAudio.preload = 'metadata';
-
-    function formatAudioTime(seconds) {
-      if (!Number.isFinite(seconds) || seconds < 0) return '00:00';
-      const mins = Math.floor(seconds / 60);
-      const secs = Math.floor(seconds % 60);
-      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-    }
-
-    function setAudioStatus(text, isError = false) {
-      const statusText = document.getElementById('audioStatusText');
-      const statusDot = document.getElementById('audioStatusDot');
-      if (statusText) statusText.textContent = text;
-      if (statusDot) {
-        statusDot.className = isError
-          ? 'h-1.5 w-1.5 rounded-full bg-amber-400'
-          : 'h-1.5 w-1.5 rounded-full bg-emerald-400';
-      }
-    }
-
-    function loadTrackSource(idx) {
-      activeTrackIdx = idx;
-      const track = PORTFOLIO_DATA.playlist.tracks[idx];
-      if (!track) return;
-
-      realAudio.src = encodeURI(track.src);
-      document.getElementById('audioCurrentTime').textContent = '00:00';
-      document.getElementById('audioTotalTime').textContent = track.duration;
-      document.getElementById('audioProgressBar').style.width = '0%';
-      document.getElementById('audioNowPlayingLabel').textContent = `${track.title} — ${track.artist}`;
-      renderPlaylistTracks();
-    }
-
-    function initRealAudioPlayer() {
-      PORTFOLIO_DATA.playlist.tracks.forEach((tr, i) => {
-        const probe = new Audio();
-        probe.preload = 'metadata';
-        probe.src = encodeURI(tr.src);
-        probe.addEventListener('loadedmetadata', () => {
-          if (Number.isFinite(probe.duration) && probe.duration > 0) {
-            tr.duration = formatAudioTime(probe.duration);
-            if (i === activeTrackIdx) {
-              document.getElementById('audioTotalTime').textContent = tr.duration;
-            }
-            renderPlaylistTracks();
-          }
-        });
-      });
-
-      realAudio.addEventListener('loadedmetadata', () => {
-        if (Number.isFinite(realAudio.duration) && realAudio.duration > 0) {
-          const formatted = formatAudioTime(realAudio.duration);
-          PORTFOLIO_DATA.playlist.tracks[activeTrackIdx].duration = formatted;
-          document.getElementById('audioTotalTime').textContent = formatted;
-          renderPlaylistTracks();
-        }
-      });
-
-      realAudio.addEventListener('timeupdate', () => {
-        const current = realAudio.currentTime || 0;
-        const total = realAudio.duration || 0;
-        document.getElementById('audioCurrentTime').textContent = formatAudioTime(current);
-        if (total > 0) {
-          const pct = Math.min(100, (current / total) * 100);
-          document.getElementById('audioProgressBar').style.width = `${pct.toFixed(2)}%`;
-        }
-      });
-
-      realAudio.addEventListener('ended', () => {
-        const nextIdx = (activeTrackIdx + 1) % PORTFOLIO_DATA.playlist.tracks.length;
-        selectTrack(nextIdx);
-      });
-
-      realAudio.addEventListener('error', () => {
-        isPlayingAudio = false;
-        document.getElementById('musicPlayPauseBtn').textContent = '▶';
-        const track = PORTFOLIO_DATA.playlist.tracks[activeTrackIdx];
-        setAudioStatus(`Taruh "${track.src}" ke folder assets/ untuk memutar`, true);
-        renderPlaylistTracks();
-      });
-
-      loadTrackSource(0);
-    }
-
-    function renderPlaylistTracks() {
-      const container = document.getElementById('trackListContainer');
-      if (!container) return;
-      container.innerHTML = '';
-      PORTFOLIO_DATA.playlist.tracks.forEach((track, idx) => {
-        const isCurrent = idx === activeTrackIdx;
-        container.innerHTML += `
-          <button
-            type="button"
-            onclick="selectTrack(${idx})"
-            class="flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-left transition cursor-pointer ${isCurrent ? 'bg-white/10' : 'hover:bg-white/5'}"
-          >
-            <div class="flex items-center gap-3 min-w-0">
-              <span class="w-4 shrink-0 text-center font-mono text-xs font-bold ${isCurrent ? 'accent-text' : ''}" style="${!isCurrent ? 'color: var(--text-muted);' : ''}">
-                ${isCurrent && isPlayingAudio ? '❚❚' : idx + 1}
-              </span>
-              <div class="min-w-0">
-                <div class="text-xs font-bold truncate ${isCurrent ? 'accent-text' : ''}">${track.title}</div>
-                <div class="text-[11px] truncate" style="color: var(--text-secondary);">${track.artist}</div>
-              </div>
-            </div>
-            <div class="flex items-center gap-3 shrink-0">
-              ${
-                isCurrent && isPlayingAudio
-                  ? `<span class="flex h-3 items-end gap-0.5">
-                      <span class="eq-bar-1 w-0.5 rounded-full" style="background-color: var(--accent);"></span>
-                      <span class="eq-bar-2 w-0.5 rounded-full" style="background-color: var(--accent);"></span>
-                      <span class="eq-bar-3 w-0.5 rounded-full" style="background-color: var(--accent);"></span>
-                    </span>`
-                  : ''
-              }
-              <span class="font-mono text-[11px]" style="color: var(--text-muted);">${track.duration}</span>
-            </div>
-          </button>
-        `;
-      });
-    }
-
-    function playCurrentRealAudio() {
-      const track = PORTFOLIO_DATA.playlist.tracks[activeTrackIdx];
-      if (!track) return;
-
-      const playPromise = realAudio.play();
-      if (playPromise !== undefined) {
-        playPromise
-          .then(() => {
-            isPlayingAudio = true;
-            document.getElementById('musicPlayPauseBtn').textContent = '❚❚';
-            setAudioStatus(`Memutar: ${track.title} — ${track.artist}`);
-            renderPlaylistTracks();
-          })
-          .catch(() => {
-            isPlayingAudio = false;
-            document.getElementById('musicPlayPauseBtn').textContent = '▶';
-            setAudioStatus(`Taruh "${track.src}" ke folder assets/ untuk memutar`, true);
-            renderPlaylistTracks();
-          });
-      }
-    }
-
-    function togglePlaylistAudio() {
-      if (isPlayingAudio) {
-        realAudio.pause();
-        isPlayingAudio = false;
-        document.getElementById('musicPlayPauseBtn').textContent = '▶';
-        const track = PORTFOLIO_DATA.playlist.tracks[activeTrackIdx];
-        setAudioStatus(`Dijeda: ${track.title} — ${track.artist}`);
-        renderPlaylistTracks();
-        return;
-      }
-
-      if (!realAudio.src) {
-        loadTrackSource(activeTrackIdx);
-      }
-      playCurrentRealAudio();
-    }
-
-    function selectTrack(idx) {
-      if (idx === activeTrackIdx && realAudio.src) {
-        togglePlaylistAudio();
-        return;
-      }
-      loadTrackSource(idx);
-      playCurrentRealAudio();
-    }
-
-    function seekPlaylistAudio(event) {
-      const bar = document.getElementById('audioSeekContainer');
-      if (!bar || !Number.isFinite(realAudio.duration) || realAudio.duration <= 0) return;
-      const rect = bar.getBoundingClientRect();
-      const ratio = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
-      realAudio.currentTime = ratio * realAudio.duration;
-    }
-
-    /**
-     * =====================================================================
-     * 10. TAB PORTFOLIO & DETAIL PROYEK (DOKUMENTASI + VIDEO ANDROID/IOS + YOUTUBE)
+     * 9. TAB PORTFOLIO & DETAIL PROYEK (DOKUMENTASI + VIDEO + LINK DEMO)
      * =====================================================================
      */
     let activeProjectDocs = [];
@@ -3538,7 +3413,7 @@
                       </div>
                       <span class="font-mono text-[9px] text-zinc-400">${proj.category}</span>
                     </div>
-                    <div class="my-auto text-center">
+                    <div class="my-auto text-center px-2">
                       <div class="font-mono text-xs font-bold accent-text">&lt;Project 0${i + 1} /&gt;</div>
                       <div class="mt-1 text-[11px] text-zinc-300">${proj.previewLabel}</div>
                     </div>
@@ -3559,7 +3434,7 @@
                         hasLocalVideo
                           ? `<span class="rounded-full bg-emerald-500/85 px-2 sm:px-2.5 py-0.5 font-mono text-[8px] sm:text-[9px] font-extrabold uppercase text-slate-950">▶ Demo</span>`
                           : hasExternalDemo
-                          ? `<span class="rounded-full bg-rose-500/90 px-2 sm:px-2.5 py-0.5 font-mono text-[8px] sm:text-[9px] font-extrabold uppercase text-white">▶ Drive</span>`
+                          ? `<span class="rounded-full bg-rose-500/90 px-2 sm:px-2.5 py-0.5 font-mono text-[8px] sm:text-[9px] font-extrabold uppercase text-white">▶ Demo</span>`
                           : ''
                       }
                     </div>
@@ -3586,7 +3461,7 @@
                   onclick="openProjectDetailPanel('${proj.id}')"
                   class="flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 py-2.5 text-xs font-bold hover:border-blue-500 transition cursor-pointer"
                 >
-                  <span>More Details &amp; ${docsCount} Dokumentasi${hasLocalVideo || hasExternalDemo ? ' + Video' : ''}</span>
+                  <span>More Details${docsCount > 0 ? ` &amp; ${docsCount} Dokumentasi` : ' &amp; Arsitektur'}${hasLocalVideo || hasExternalDemo ? ' + Link' : ''}</span>
                   <span>→</span>
                 </button>
                 ${
@@ -3634,10 +3509,10 @@
                 Semua Proyek (${PORTFOLIO_DATA.projects.length})
               </button>
               <button type="button" onclick="renderProjectsGrid('mobile')" data-proj-filter="mobile" class="proj-filter-btn theme-surface rounded-xl px-4 py-1.5 text-xs font-bold cursor-pointer">
-                📱 Mobile Apps (${mobileCount})
+                📱 Mobile Apps — Kotlin &amp; Flutter (${mobileCount})
               </button>
               <button type="button" onclick="renderProjectsGrid('web')" data-proj-filter="web" class="proj-filter-btn theme-surface rounded-xl px-4 py-1.5 text-xs font-bold cursor-pointer">
-                🌐 Frontend &amp; Web (${webCount})
+                🌐 Web Apps &amp; SQL Database (${webCount})
               </button>
             </div>
             <div id="filteredProjectsGrid" class="grid gap-5 sm:gap-6 md:grid-cols-2"></div>
@@ -3845,40 +3720,6 @@
           <div class="mt-2 h-1 w-24 rounded-full bg-white/25"></div>
         </div>
       `;
-
-      const videoEl = document.getElementById('activeDemoVideoPlayer');
-      if (videoEl) {
-        const fallbacks = [
-          vidItem.file.replace(/\.mp4$/i, '.MP4'),
-          vidItem.file.replace(/\.mov$/i, '.mov'),
-        ].filter((v, i, arr) => v !== vidItem.file && arr.indexOf(v) === i);
-
-        let fallbackStep = 0;
-
-        videoEl.addEventListener('error', () => {
-          if (fallbackStep < fallbacks.length) {
-            const nextSrc = fallbacks[fallbackStep++];
-            document.getElementById('activeVideoFileBadge').textContent = nextSrc;
-            videoEl.src = encodeURI(nextSrc);
-            videoEl.load();
-            return;
-          }
-
-          const errCode = videoEl.error ? videoEl.error.code : 0;
-          const reason =
-            errCode === 3 || errCode === 4
-              ? 'Codec video tidak didukung browser. Jika layar hitam saat diputar, coba convert/export ulang ke MP4 (H.264).'
-              : `File "${vidItem.file}" tidak ditemukan di folder assets/.`;
-
-          stage.innerHTML = `
-            <div class="flex flex-col items-center justify-center p-8 text-center space-y-2 max-w-md">
-              <span class="text-3xl">🎬</span>
-              <div class="text-xs font-extrabold accent-text">${vidItem.title}</div>
-              <p class="text-xs text-zinc-300 leading-relaxed">${reason}</p>
-            </div>
-          `;
-        });
-      }
     }
 
     function openProjectDetailPanel(projectId) {
@@ -3899,7 +3740,7 @@
       if (metaBox && proj.engineeringMeta) {
         metaBox.innerHTML = `
           <div class="text-[11px] font-extrabold uppercase tracking-wider accent-text">
-            Engineering, QA &amp; Documentation Scope
+            Engineering, QA Testing &amp; Documentation Scope
           </div>
           <div class="space-y-1.5 text-xs">
             <div><span class="font-bold">Peran:</span> <span style="color: var(--text-secondary);">${proj.engineeringMeta.role}</span></div>
@@ -3954,44 +3795,70 @@
       }
 
       activeProjectDocs = proj.docsGallery || [];
+      const docControlsEl = document.getElementById('detailDocControls');
+      const docThumbsHeaderEl = document.getElementById('detailDocThumbsHeader');
+      const thumbsContainerEl = document.getElementById('detailProjectGalleryThumbs');
       const gridHintEl = document.getElementById('detailDocGridHint');
-      if (gridHintEl) {
-        gridHintEl.textContent = `Total ${activeProjectDocs.length} gambar • Klik untuk memperbesar`;
-      }
-
-      document.getElementById('detailProjectGalleryThumbs').innerHTML = activeProjectDocs
-        .map(
-          (doc, idx) => {
-            const numLabel = String(idx + 1).padStart(2, '0');
-            return `
-          <button
-            type="button"
-            onclick="selectProjectDocSlide(${idx})"
-            title="${doc.title}"
-            class="doc-thumb-btn relative overflow-hidden rounded-xl border border-white/10 bg-white/5 p-1.5 text-left transition hover:border-blue-400 cursor-pointer min-w-0"
-          >
-            <div class="relative aspect-video w-full overflow-hidden rounded-lg bg-[#050811] flex items-center justify-center">
-              <img
-                src="${doc.file}"
-                alt="${doc.title}"
-                loading="lazy"
-                class="h-full w-full object-contain"
-                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
-              />
-              <span class="hidden font-mono text-[10px] font-bold accent-text">${numLabel}</span>
-              <span class="absolute top-1 left-1 rounded bg-black/75 px-1.5 py-0.5 font-mono text-[8px] font-bold text-white">
-                ${numLabel}
-              </span>
-            </div>
-            <div class="mt-1.5 truncate px-0.5 text-[10px] font-bold">${doc.title}</div>
-          </button>
-        `;
-          }
-        )
-        .join('');
 
       if (activeProjectDocs.length > 0) {
+        if (docControlsEl) docControlsEl.classList.remove('hidden');
+        if (docThumbsHeaderEl) docThumbsHeaderEl.classList.remove('hidden');
+        if (thumbsContainerEl) thumbsContainerEl.classList.remove('hidden');
+        if (gridHintEl) {
+          gridHintEl.textContent = `Total ${activeProjectDocs.length} gambar • Klik untuk memperbesar`;
+        }
+
+        thumbsContainerEl.innerHTML = activeProjectDocs
+          .map(
+            (doc, idx) => {
+              const numLabel = String(idx + 1).padStart(2, '0');
+              return `
+            <button
+              type="button"
+              onclick="selectProjectDocSlide(${idx})"
+              title="${doc.title}"
+              class="doc-thumb-btn relative overflow-hidden rounded-xl border border-white/10 bg-white/5 p-1.5 text-left transition hover:border-blue-400 cursor-pointer min-w-0"
+            >
+              <div class="relative aspect-video w-full overflow-hidden rounded-lg bg-[#050811] flex items-center justify-center">
+                <img
+                  src="${doc.file}"
+                  alt="${doc.title}"
+                  loading="lazy"
+                  class="h-full w-full object-contain"
+                  onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                />
+                <span class="hidden font-mono text-[10px] font-bold accent-text">${numLabel}</span>
+                <span class="absolute top-1 left-1 rounded bg-black/75 px-1.5 py-0.5 font-mono text-[8px] font-bold text-white">
+                  ${numLabel}
+                </span>
+              </div>
+              <div class="mt-1.5 truncate px-0.5 text-[10px] font-bold">${doc.title}</div>
+            </button>
+          `;
+            }
+          )
+          .join('');
+
         selectProjectDocSlide(0);
+      } else {
+        if (docControlsEl) docControlsEl.classList.add('hidden');
+        if (docThumbsHeaderEl) docThumbsHeaderEl.classList.add('hidden');
+        if (thumbsContainerEl) {
+          thumbsContainerEl.innerHTML = '';
+          thumbsContainerEl.classList.add('hidden');
+        }
+        document.getElementById('detailProjectVisual').innerHTML = `
+          <div class="flex flex-col items-center justify-center p-8 text-center space-y-3 max-w-md">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl text-xl" style="background-color: rgba(var(--accent-rgb), 0.18); color: var(--accent);">📱</span>
+            <div class="font-mono text-xs font-bold uppercase tracking-wider accent-text">${proj.previewLabel}</div>
+            <p class="text-xs leading-relaxed text-zinc-300">
+              Detail arsitektur aplikasi Android native (Kotlin), struktur komponen UI, dan cakupan pengujian tersedia pada kolom informasi di samping.
+            </p>
+          </div>
+        `;
+        document.getElementById('detailDocTitle').textContent = proj.title;
+        document.getElementById('detailDocCaption').textContent = proj.previewLabel;
+        document.getElementById('detailDocFile').textContent = 'KOTLIN // ANDROID';
       }
 
       const videoSection = document.getElementById('detailProjectVideoSection');
@@ -4023,6 +3890,10 @@
         document.getElementById('detailYoutubeSubtitle').textContent =
           proj.youtubeSubtitle || 'Tonton rekaman demo aplikasi melalui tautan berikut.';
         document.getElementById('detailYoutubeLinkBtn').href = proj.demoUrl;
+        const linkLabelEl = document.getElementById('detailYoutubeLinkLabel');
+        if (linkLabelEl) {
+          linkLabelEl.textContent = proj.demoLabel || 'Buka Tautan ↗';
+        }
       } else {
         videoSection.classList.add('hidden');
         if (youtubeSection) youtubeSection.classList.add('hidden');
@@ -4133,7 +4004,7 @@
 
     /**
      * =====================================================================
-     * 11. SCROLL REVEAL, COUNT-UP STATISTIK & ACTIVE NAV
+     * 10. SCROLL REVEAL, COUNT-UP STATISTIK & ACTIVE NAV
      * =====================================================================
      */
     try {
